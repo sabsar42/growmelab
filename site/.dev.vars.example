@@ -1,0 +1,7 @@
+# Copy to .dev.vars for local testing with: npx wrangler pages dev dist
+RESEND_API_KEY=
+CONTACT_TO=tazkir@growmelab.com
+# A sender on a domain verified in Resend, e.g. Growmelab <hello@growmelab.com>
+CONTACT_FROM=
+# Optional spam protection (Cloudflare Turnstile)
+TURNSTILE_SECRET=

@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import WorkVisual from '../../components/WorkVisual.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((p) => {
+    const pool = all.filter((o) => o.id !== p.id && !!o.data.image);
+    const at = Math.max(0, pool.findIndex((o) => o.data.order > p.data.order));
+    const others = [...pool.slice(at), ...pool.slice(0, at)].slice(0, 2);
+    return { params: { slug: p.id }, props: { p, others } };
+  });
+}
+const { p, others } = Astro.props;
+const d = p.data;
+---
+<Base title={`${d.title}: ${d.sector} ${d.category === 'UI/UX' ? 'UI/UX design' : 'design'}`} description={d.summary}>
+  <section class="darkhero top">
+    <div class="wrap hc">
+      <p class="crumb"><a href="/work/">← All work</a></p>
+      <p class="tag">{d.category} · {d.sector}</p>
+      <h1 class="display">{d.title}</h1>
+      <p class="lede">{d.summary}</p>
+      {d.placeholder && <p class="ph">Placeholder example. Final creative and project details will be added here.</p>}
+    </div>
+  </section>
+
+  <section class="show">
+    <div class="wrap">
+      <div class:list={['frame', { mock: !d.image }]}>
+        <WorkVisual title={d.title} image={d.image} tone={d.tone} kicker={d.kicker} headline={d.headline} sub={d.sub} ratio={d.image ? `${d.image.width} / ${d.image.height}` : '4 / 5'} sizes="(max-width: 1250px) 100vw, 1250px" eager />
+      </div>
+      <dl class="facts">
+        <div><dt>Scope</dt><dd>{d.category}</dd></div>
+        <div><dt>Sector</dt><dd>{d.sector}</dd></div>
+        <div><dt>Studio</dt><dd>Growmelab</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  {others.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <p class="tag">Keep Exploring</p>
+        <h2 class="h2">More <span class="it">Work</span></h2>
+        <div class="more">{others.map((o) => <ProjectCard slug={o.id} {...o.data} />)}</div>
+      </div>
+    </section>
+  )}
+  <CtaBand />
+</Base>
+
+<style>
+  .top { padding-bottom: clamp(8rem, 14vw, 11rem); }
+  .top::after { display: none; }
+  .hc { display: grid; gap: 1.2rem; justify-items: center; }
+  .crumb a { color: var(--green-400); text-decoration: none; font-weight: 600; }
+  .ph { font-size: .9rem; padding: .6rem 1rem; border-radius: 12px; background: rgba(255,255,255,.12); color: #fff; }
+  .show { position: relative; z-index: 2; margin-top: clamp(-7rem, -10vw, -5rem); }
+  .frame { border-radius: 28px; overflow: hidden; background: #fff; box-shadow: 0 40px 80px -40px rgba(0,0,0,.45); }
+  .frame :global(.wv) { border-radius: 0; height: auto; }
+  .frame.mock { display: grid; place-items: center; padding: clamp(2rem, 6vw, 5rem); background: var(--pastel-lime); }
+  .frame.mock :global(.post) { width: min(100%, 420px); }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0 0; }
+  .facts div { padding: 1.3rem 1.5rem; border-radius: 18px; background: #fff; border: 1px solid var(--line); }
+  dt { color: #55605a; } dd { margin: 0; font: 600 1.3rem var(--font-display); color: var(--ink); }
+  .h2 { margin: 1rem 0 2.5rem; }
+  .more { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  @media (max-width: 800px) { .more, .facts { grid-template-columns: 1fr; } }
+</style>

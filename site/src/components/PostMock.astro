@@ -1,0 +1,29 @@
+---
+// Branded placeholder artwork for a social post. Replace with real creative when supplied.
+interface Props { tone?: 'green' | 'navy' | 'sand' | 'leaf'; kicker: string; headline: string; sub?: string; handle?: string; ratio?: string; bare?: boolean }
+const { tone = 'green', kicker, headline, sub, handle, ratio = '4 / 5', bare = false } = Astro.props;
+---
+<figure class:list={['post', tone, { bare }]} style={`--ratio:${ratio}`}>
+  {handle && <figcaption class="who"><i></i>{handle}</figcaption>}
+  <div class="art">
+    <span class="orb" aria-hidden="true"></span>
+    <p class="k">{kicker}</p>
+    <p class="h">{headline}</p>
+    {sub && <p class="s">{sub}</p>}
+  </div>
+</figure>
+<style>
+  .post { margin: 0; background: #fff; border-radius: 22px; padding: 12px; box-shadow: 0 30px 60px -30px rgba(28,42,31,.35), 0 0 0 1px var(--line); }
+  .who { display: flex; align-items: center; gap: .6rem; font: 600 .82rem var(--font-display); color: var(--ink); padding: 2px 4px 10px; }
+  .who i { width: 24px; height: 24px; border-radius: 50%; background: var(--green-100); }
+  .art { position: relative; overflow: hidden; aspect-ratio: var(--ratio); border-radius: 14px; padding: 7%; display: flex; flex-direction: column; justify-content: flex-end; gap: .35rem; color: #fff; background: var(--green-600); }
+  .orb { position: absolute; width: 62%; aspect-ratio: 1; border-radius: 50%; top: -14%; right: -14%; background: rgba(255,255,255,.14); }
+  .k { font: 600 .68rem var(--font-display); letter-spacing: .14em; text-transform: uppercase; opacity: .9; position: relative; }
+  .h { font: 700 clamp(1.3rem, 2.4vw, 1.9rem)/1.05 var(--font-display); letter-spacing: -.02em; position: relative; }
+  .s { font-size: .85rem; opacity: .92; position: relative; }
+  .bare { padding: 0; box-shadow: none; background: none; border-radius: 20px; height: 100%; }
+  .bare .art { height: 100%; aspect-ratio: auto; border-radius: 20px; padding: 8%; }
+  .navy .art { background: var(--navy-700); }
+  .sand .art { background: var(--sand); color: var(--ink); } .sand .orb { background: rgba(62,122,35,.12); }
+  .leaf .art { background: var(--green-100); color: var(--green-700); } .leaf .orb { background: rgba(62,122,35,.14); }
+</style>

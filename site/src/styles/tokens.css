@@ -1,0 +1,52 @@
+/* Design tokens. Brand colors sampled from the supplied logo and site screenshot.
+   Type and layout follow the Designmonks reference (measured: Red Hat Display 700 headings,
+   Outfit body, serif-italic accent words, #fafafa page, #0a0a0a text). */
+:root {
+  /* Brand */
+  --green-800: #14270f;
+  --green-700: #2d5a18;
+  --green-600: #3e7a23; /* primary */
+  --green-500: #548a3d;
+  --green-400: #8bc04a; /* leaf green from logo */
+  --green-100: #e6f3d8;
+  --green-50: #f4f9ee;
+  --navy-700: #1b337b; /* logo navy */
+  --ink: #0a0a0a;
+  --ink-soft: #3b423c;
+  --line: #e4e8e0;
+  --paper: #fafafa;
+  --dark: #060b05;
+
+  /* Card themes: one tonal family of pale brand greens, all with the same dark text,
+     so every card has matching contrast and still reads as its own card. */
+  --card-lime-bg: #e7f4d6;  --card-lime-fg: #14270f; --card-lime-sub: #3d4f33; --card-lime-acc: #3e7a23;
+  --card-sage-bg: #d8e8c8;  --card-sage-fg: #14270f; --card-sage-sub: #3d4f33; --card-sage-acc: #2f6a18;
+  --card-mint-bg: #d9efe2;  --card-mint-fg: #14270f; --card-mint-sub: #38524a; --card-mint-acc: #2a7a52;
+  --card-fern-bg: #e0eab9;  --card-fern-fg: #14270f; --card-fern-sub: #46512a; --card-fern-acc: #4f7a14;
+  --card-leaf-bg: #cde6b0;  --card-leaf-fg: #14270f; --card-leaf-sub: #3d4f2a; --card-leaf-acc: #3e7a23;
+
+  /* Legacy names, mapped onto the new set */
+  --pastel-lime: var(--card-lime-bg);
+  --pastel-sand: var(--card-fern-bg);
+  --pastel-sky: var(--card-mint-bg);
+  --pastel-mint: var(--card-mint-bg);
+  --pastel-rose: var(--card-sage-bg);
+
+  /* Type */
+  --font-display: 'Red Hat Display Variable', system-ui, sans-serif;
+  --font-body: 'Outfit Variable', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --fs-hero: clamp(2.6rem, 5.6vw, 4.5rem);
+  --fs-h2: clamp(2.1rem, 4vw, 3rem);
+  --fs-h3: clamp(1.25rem, 1.8vw, 1.5rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+
+  /* Layout */
+  --wrap: 1250px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section: clamp(4rem, 9vw, 7.5rem);
+  --radius: 24px;
+  --radius-sm: 14px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

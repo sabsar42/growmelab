@@ -1,0 +1,32 @@
+---
+import type { ImageMetadata } from 'astro';
+import WorkVisual from './WorkVisual.astro';
+interface Props {
+  slug: string; title: string; category: string; sector: string; summary: string; image?: ImageMetadata;
+  tone: 'green' | 'navy' | 'sand' | 'leaf'; kicker: string; headline: string; sub?: string; ratio?: string; delay?: number;
+}
+const { slug, title, category, sector, summary, image, tone, kicker, headline, sub, ratio = '4 / 3', delay = 0 } = Astro.props;
+---
+<a class:list={['card', 'reveal', { real: !!image }]} href={`/work/${slug}/`} data-category={category} style={`--d:${delay}s`}>
+  <div class="media"><WorkVisual {title} {image} {tone} {kicker} {headline} {sub} {ratio} sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 420px" /></div>
+  <div class="meta">
+    <p class="cat"><span>{category}</span> · {sector}</p>
+    <h3>{title} <span class="go" aria-hidden="true">↗</span></h3>
+    <p class="sum">{summary}</p>
+  </div>
+</a>
+<style>
+  .card { display: grid; gap: 1.1rem; text-decoration: none; color: inherit; align-content: start; }
+  .media { background: var(--green-50); border-radius: var(--radius); padding: clamp(1rem, 2.5vw, 1.8rem); display: grid; place-items: center; overflow: hidden; }
+  .real .media { padding: 0; background: none; }
+  .media :global(.post) { width: min(100%, 340px); transition: transform .6s var(--ease); }
+  .media :global(.wv) { border-radius: var(--radius); transition: transform .7s var(--ease); }
+  .card:hover .media :global(.post) { transform: translateY(-6px) rotate(-1.5deg); }
+  .card:hover .media :global(.wv) { transform: scale(1.04); }
+  .cat { font: 600 .78rem var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+  .cat span { color: var(--green-600); }
+  h3 { margin-top: .35rem; display: flex; justify-content: space-between; gap: 1rem; font-size: var(--fs-h3); }
+  .go { color: var(--green-600); transition: transform .3s var(--ease); }
+  .card:hover .go { transform: translate(3px, -3px); }
+  .sum { margin-top: .4rem; font-size: .98rem; }
+</style>

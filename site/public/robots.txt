@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://growmelab.com/sitemap-index.xml

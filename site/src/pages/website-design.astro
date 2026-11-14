@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services, site } from '../data/site';
+const svc = services[1];
+const work = (await getCollection('projects')).filter((p) => p.data.image).sort((a, b) => a.data.order - b.data.order).slice(0, 6);
+---
+<Base title="Website, landing page and UI/UX design" description="Website design, landing pages, Shopify product pages and app screens for independent businesses, from the Growmelab design studio.">
+  <PageHero crumb="Design" eyebrow="Website and UI/UX Design" line1="Digital That Looks" line2="The Part" text="Websites, landing pages, product pages and app screens, designed clearly so visitors know what to do next." />
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead eyebrow="What We Design" line1="Every Place" line2="Customers Land" />
+      <ul class="tags">{svc.items.map((i, n) => <li class="reveal" style={`--d:${n * 0.06}s`}>{i}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap">
+      <SectionHead eyebrow="Selected Design" line1="Screens," line2="Considered" text="Recent website and product design. More of our UI/UX work is on Behance and Dribbble." />
+      <div class="g">
+        {work.map((p, i) => <ProjectCard slug={p.id} {...p.data} ratio="4 / 3" delay={i * 0.08} />)}
+      </div>
+      <p class="more reveal">
+        <a class="btn ghost" href={site.behance} target="_blank" rel="noopener">See us on Behance <span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href={site.dribbble} target="_blank" rel="noopener">See us on Dribbble <span class="arr" aria-hidden="true">↗</span></a>
+      </p>
+    </div>
+  </section>
+  <CtaBand title="Let's design something that works." text="Tell us what you need and we will come back to you. Start with a free sample post, or message us about a website." />
+</Base>
+
+<style>
+  .tags { display: flex; flex-wrap: wrap; gap: .8rem; }
+  .tags li { padding: 1rem 1.6rem; border-radius: 999px; border: 1px solid var(--line); font: 500 1.2rem var(--font-display); color: var(--ink); background: #fff; }
+  .tint { background: var(--green-50); }
+  .g { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  .more { margin-top: 3rem; display: flex; gap: .8rem; flex-wrap: wrap; justify-content: center; }
+  @media (max-width: 760px) { .g { grid-template-columns: 1fr; } }
+</style>

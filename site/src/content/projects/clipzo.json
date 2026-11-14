@@ -1,0 +1,13 @@
+{
+ "title": "Clipzo",
+ "category": "Websites",
+ "sector": "Video agency",
+ "summary": "Agency website design for a video editing studio, built around a wall of reel thumbnails.",
+ "image": "../../assets/work/clipzo.png",
+ "tone": "green",
+ "kicker": "Video agency",
+ "headline": "Clipzo",
+ "featured": true,
+ "placeholder": false,
+ "order": 1
+}

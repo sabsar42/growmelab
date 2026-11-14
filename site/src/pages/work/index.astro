@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const cats = ['All', 'Social Media', 'Websites', 'UI/UX', 'Branding'];
+---
+<Base title="Our work" description="Selected social media creative, websites and UI/UX design from Growmelab, a halal-only creative studio for independent businesses.">
+  <PageHero crumb="Work" eyebrow="Our Work" line1="The Work" line2="Speaks for Itself" text="Websites, product screens and social posts from the studio. Social media examples are placeholders until final creative is added." cta={false} />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filter by category">
+        {cats.map((c, i) => <button type="button" data-filter={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+      </div>
+      <p class="none" hidden>Nothing here yet. More work is on the way.</p>
+      <div class="g">
+        {projects.map((p, i) => <ProjectCard slug={p.id} {...p.data} ratio="4 / 3" delay={(i % 3) * 0.07} />)}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2.5rem; }
+  .filters button { padding: .65rem 1.3rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; font: 600 .95rem var(--font-display); color: var(--ink); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+  .filters button:hover { border-color: var(--green-600); }
+  .filters button[aria-pressed='true'] { background: var(--green-600); color: #fff; border-color: var(--green-600); }
+  .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 1.8rem; align-items: start; }
+  .g :global(.card[hidden]) { display: none; }
+  .none { padding: 2rem 0; }
+  @media (max-width: 960px) { .g { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .g { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  const cards = document.querySelectorAll<HTMLElement>('.g .card');
+  const none = document.querySelector<HTMLElement>('.none');
+  btns.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.filter;
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      let shown = 0;
+      cards.forEach((c) => {
+        const ok = f === 'All' || c.dataset.category === f;
+        c.hidden = !ok;
+        if (ok) { shown++; c.classList.add('in'); }
+      });
+      if (none) none.hidden = shown > 0;
+    })
+  );
+</script>

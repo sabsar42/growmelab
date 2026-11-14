@@ -1,0 +1,13 @@
+{
+ "title": "Travel",
+ "category": "Websites",
+ "sector": "Travel",
+ "summary": "A travel website design with an immersive landscape hero.",
+ "image": "../../assets/work/travel.png",
+ "tone": "green",
+ "kicker": "Travel",
+ "headline": "Travel",
+ "featured": false,
+ "placeholder": false,
+ "order": 10
+}

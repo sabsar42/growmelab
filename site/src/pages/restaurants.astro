@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import PostMock from '../components/PostMock.astro';
+import Plans from '../components/Plans.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const projects = await getCollection('projects');
+const resto = projects.filter((p) => p.data.sector === 'Restaurant');
+const focus = [
+  { t: 'Food creative', d: 'Posts that make the dish the hero, designed to sit well on a busy feed.' },
+  { t: 'Offers and menu moments', d: 'Weekly specials, new dishes and deals, announced clearly.' },
+  { t: 'Local engagement', d: 'Content that keeps your regulars and your neighbourhood in the loop.' },
+  { t: 'Meta ads', d: 'Ad setup and management on the Growth and Scale plans. Ad budget is paid separately.' },
+];
+---
+<Base title="Social media for restaurants, cafes and takeaways" description="Social media management for UK restaurants, cafes and takeaways: food-first post design, offers, menu promotion and Meta Ads. Halal-only. Free sample post in 48 hours.">
+  <PageHero crumb="Restaurants" eyebrow="Restaurants and Takeaways" line1="Make Them Hungry" line2="Before They Arrive" text="Offers, menu highlights and event posts, designed and posted every month, so your page is as busy as your kitchen." />
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead eyebrow="What We Focus On" line1="Content That" line2="Fills Tables" />
+      <div class="g">
+        {focus.map((f, i) => <article class={`reveal ${['c-lime', 'c-sage', 'c-mint', 'c-fern'][i % 4]}`} style={`--d:${i * 0.07}s`}><span>0{i + 1}</span><h3>{f.t}</h3><p>{f.d}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap">
+      <SectionHead eyebrow="Example Styles" line1="A Taste of" line2="The Creative" text="Placeholder examples of the post styles we design for restaurants." />
+      <div class="posts">
+        {resto.map((p, i) => <div class="reveal" style={`--d:${i * 0.1}s`}><PostMock {...p.data} /></div>)}
+        <div class="reveal" style="--d:.2s"><PostMock tone="sand" kicker="Weekend special" headline="Two for the price of one" sub="Fri to Sun" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead eyebrow="Plans" line1="Pick a Plan," line2="Keep the Sample" />
+      <Plans />
+    </div>
+  </section>
+  <CtaBand title="Let's fill your feed with flavour." />
+</Base>
+
+<style>
+  .g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+  .g article { padding: 1.8rem; border-radius: var(--radius); background: var(--bg); display: grid; gap: .8rem; align-content: start; min-height: 240px; }
+  .g span { font: 600 1.4rem var(--font-serif); font-style: italic; color: var(--acc); }
+  .g p { color: var(--sub); }
+  .g h3 { font-size: 1.4rem; color: var(--fg); }
+  .tint { background: var(--green-50); }
+  .posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; align-items: start; }
+  .posts > div:nth-child(even) { margin-top: 2.5rem; }
+  @media (max-width: 960px) { .g { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .g { grid-template-columns: 1fr; } .posts > div:nth-child(even) { margin-top: 0; } }
+</style>

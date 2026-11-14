@@ -1,0 +1,52 @@
+---
+import { nav, site, services } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap top">
+    <div class="brand">
+      <img src="/logo-light.png" alt="Growmelab" width="144" height="60" />
+      <p>A creative social media and design studio for independent businesses. Halal-only, by choice.</p>
+    </div>
+    <nav aria-label="Footer navigation">
+      <h2>Explore</h2>
+      <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}<li><a href="/contact/">Contact</a></li></ul>
+    </nav>
+    <nav aria-label="Services">
+      <h2>Services</h2>
+      <ul>{services.map((s) => <li><a href={s.href}>{s.eyebrow}</a></li>)}<li><a href="/restaurants/">Restaurants</a></li><li><a href="/halal-marketing/">Halal marketing</a></li></ul>
+    </nav>
+    <div>
+      <h2>Say hello</h2>
+      <ul>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={site.whatsapp} target="_blank" rel="noopener">WhatsApp {site.whatsappDisplay}</a></li>
+        <li><a href={site.instagram} target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href={site.facebook} target="_blank" rel="noopener">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="mark" aria-hidden="true">growmelab</div>
+  <div class="wrap legal">
+    <p>© {year} Growmelab. Founded {site.founded}. Studio in {site.base}.</p>
+    <a href="/privacy/">Privacy policy</a>
+  </div>
+</footer>
+
+<style>
+  .ftr { position: relative; overflow: hidden; background: var(--dark); color: #c9d6cb; padding-top: clamp(3.5rem, 7vw, 6rem); border-radius: 40px 40px 0 0; }
+  .ftr::before { content: ''; position: absolute; inset: auto -10% -35% -10%; height: 70%; background: radial-gradient(closest-side, rgba(139,192,74,.35), transparent); pointer-events: none; }
+  .top { position: relative; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 2.5rem; }
+  .brand img { height: 52px; width: auto; margin-bottom: 1.2rem; }
+  .brand p { max-width: 22rem; }
+  h2 { font: 600 .8rem var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--green-400); margin-bottom: 1rem; }
+  li + li { margin-top: .55rem; }
+  a { text-decoration: none; transition: color .2s; }
+  a:hover { color: #fff; }
+  .mark { position: relative; font: 700 clamp(4rem, 19vw, 17rem)/0.9 var(--font-display); letter-spacing: -0.05em; text-align: center; margin-top: 2rem; user-select: none;
+    background: linear-gradient(180deg, rgba(139,192,74,.55), rgba(139,192,74,.04)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  /* Bottom padding keeps the legal row clear of the floating nav */
+  .legal { position: relative; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.5rem 0 6.5rem; border-top: 1px solid rgba(255,255,255,.12); font-size: var(--fs-small); }
+  @media (max-width: 860px) { .top { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
+  @media (max-width: 480px) { .top { grid-template-columns: 1fr; } }
+</style>

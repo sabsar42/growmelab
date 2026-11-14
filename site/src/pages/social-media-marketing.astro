@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Plans from '../components/Plans.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services, process } from '../data/site';
+const svc = services[0];
+const platforms = ['Facebook', 'Instagram', 'TikTok'];
+---
+<Base title="Services and pricing: social media management for UK small businesses" description="Monthly social media management for independent UK businesses: content plan, designed posts, captions, publishing and Meta Ads, with your approval on every post.">
+  <PageHero crumb="Social media" eyebrow="Services and Pricing" line1="A Month of Content," line2="Handled for You" text="Every month we plan, design and publish your posts on Facebook, Instagram and TikTok. You see everything first and approve it before it goes live." />
+
+  <section class="section">
+    <div class="wrap two">
+      <SectionHead eyebrow="What's Included" line1="Everything Your" line2="Feed Needs" />
+      <ul class="list">
+        {svc.items.map((i, n) => <li class="reveal" style={`--d:${n * 0.04}s`}><span>{String(n + 1).padStart(2, '0')}</span>{i}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap">
+      <SectionHead eyebrow="Workflow" line1="Simple from" line2="Start to Publish" />
+      <ol class="steps">
+        {process.map((s, i) => <li class="reveal" style={`--d:${i * 0.08}s`}><span class="num">{s.n}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}
+      </ol>
+      <ul class="plat">
+        {platforms.map((p) => <li class="reveal">{p}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="plans">
+    <div class="wrap">
+      <SectionHead eyebrow="Pricing" line1="Choose How Much" line2="You Want Us to Do" />
+      <Plans />
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap">
+      <SectionHead center eyebrow="Questions" line1="Good to Know" line2="Before You Start" />
+      <Faq />
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .two > :global(.head) { position: sticky; top: 110px; margin: 0; }
+  .list li { display: flex; gap: 1.2rem; align-items: baseline; padding: 1.3rem 0; border-bottom: 1px solid var(--line); font: 500 1.25rem var(--font-display); color: var(--ink); }
+  .list li:first-child { border-top: 1px solid var(--line); }
+  .list span { font-size: .85rem; color: var(--green-600); }
+  .tint { background: var(--green-50); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; border-top: 2px solid var(--ink); padding-top: 2rem; }
+  .steps li { display: grid; gap: .7rem; align-content: start; }
+  .num { font: 700 clamp(2.5rem, 5vw, 4rem)/1 var(--font-display); color: var(--green-400); letter-spacing: -.04em; }
+  .steps h3 { font-size: 1.3rem; }
+  .plat { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 3rem; }
+  .plat li { padding: .7rem 1.4rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); font: 600 1rem var(--font-display); color: var(--ink); }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } .two > :global(.head) { position: static; } .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+</style>

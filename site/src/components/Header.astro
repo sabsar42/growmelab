@@ -1,0 +1,93 @@
+---
+import { site } from '../data/site';
+const path = Astro.url.pathname;
+// "More" lists every page not already in the dock, once.
+const more = [
+  { label: 'Services and Pricing', href: '/social-media-marketing/' },
+  { label: 'Website and UI/UX Design', href: '/website-design/' },
+  { label: 'Restaurants', href: '/restaurants/' },
+  { label: 'Halal Marketing', href: '/halal-marketing/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Contact', href: '/contact/' },
+];
+---
+<!-- Logo sits centred on the dark hero; navigation is a floating pill fixed to the bottom, as in the reference -->
+<a href="/" class="toplogo" aria-label="Growmelab home">
+  <img src="/logo-light.png" alt="Growmelab" width="144" height="60" />
+</a>
+
+<nav class="dock" aria-label="Main">
+  <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
+  <a href="/work/" aria-current={path.startsWith('/work/') ? 'page' : undefined}>Work</a>
+  <a class="hot" href={site.cta.href}>Free Sample <span aria-hidden="true">→</span></a>
+  <a href="/social-media-marketing/#plans" aria-current={path === '/social-media-marketing/' ? 'page' : undefined}>Pricing</a>
+  <button type="button" class="more" aria-expanded="false" aria-controls="sheet">More</button>
+</nav>
+
+<div class="msheet" id="sheet" hidden>
+  <div class="inner">
+    <p class="lab">Explore</p>
+    <ul>
+      {more.map((n) => <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label} <span aria-hidden="true">→</span></a></li>)}
+    </ul>
+    <div class="row">
+      <a class="btn" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp us</a>
+      <a class="btn ghost" href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .toplogo { position: absolute; top: 1.4rem; left: 50%; transform: translateX(-50%); z-index: 20; }
+  .toplogo img { height: 48px; width: auto; }
+
+  .dock {
+    position: fixed; z-index: 100; left: 50%; bottom: 1.2rem; transform: translateX(-50%);
+    display: flex; align-items: center; gap: .2rem; padding: .45rem;
+    /* Glass: translucent tint, strong blur, bright edge highlight */
+    background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.05)), rgba(14, 24, 12, .42);
+    -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7);
+    border: 1px solid rgba(255, 255, 255, .22); border-radius: 26px;
+    box-shadow: 0 24px 60px -18px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(255,255,255,.06);
+    max-width: calc(100vw - 1.5rem);
+  }
+  .dock a, .dock button {
+    font: 600 .95rem var(--font-display); color: #fff; text-decoration: none; background: none; border: 0; cursor: pointer;
+    padding: .8rem 1.35rem; border-radius: 20px; white-space: nowrap; transition: background .25s;
+    text-shadow: 0 1px 8px rgba(0,0,0,.35);
+  }
+  .dock a:hover, .dock button:hover, .dock a[aria-current]:not(.hot) { background: rgba(255,255,255,.16); }
+  .dock .hot { background: linear-gradient(135deg, rgba(62,122,35,.92), rgba(84,138,61,.85)); border: 1px solid rgba(255,255,255,.35); box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
+  .dock .hot:hover { background: linear-gradient(135deg, var(--green-500), var(--green-400)); }
+  @supports not (backdrop-filter: blur(1px)) { .dock { background: rgba(6, 11, 5, .92); } }
+
+  .msheet { position: fixed; inset: 0; z-index: 90; background: rgba(6, 11, 5, .6); backdrop-filter: blur(6px); display: grid; align-items: end; justify-items: center; padding: 1rem 1rem 6.2rem; }
+  .msheet[hidden] { display: none; }
+  .inner { width: min(560px, 100%); background: #fff; border-radius: 24px; padding: 1.6rem; display: grid; gap: 1.2rem; animation: up .4s var(--ease); }
+  .lab { font: 600 .8rem var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--green-600); }
+  .inner li a { display: flex; justify-content: space-between; align-items: center; font: 700 1.35rem var(--font-display); color: var(--ink); text-decoration: none; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+  .inner li a span { color: var(--green-600); transition: transform .3s var(--ease); }
+  .inner li a:hover, .inner li a[aria-current] { color: var(--green-600); }
+  .inner li a:hover span { transform: translateX(4px); }
+  .row { display: flex; flex-wrap: wrap; gap: .6rem; }
+  @keyframes up { from { opacity: 0; transform: translateY(24px); } }
+
+  @media (max-width: 520px) {
+    .dock { gap: 0; padding: .35rem; bottom: .8rem; border-radius: 22px; }
+    .dock a, .dock button { border-radius: 17px; }
+    .dock a, .dock button { padding: .7rem .75rem; font-size: .86rem; }
+  }
+</style>
+
+<script>
+  const b = document.querySelector<HTMLButtonElement>('.dock .more');
+  const s = document.getElementById('sheet');
+  const toggle = (open: boolean) => {
+    if (!b || !s) return;
+    b.setAttribute('aria-expanded', String(open));
+    s.hidden = !open;
+  };
+  b?.addEventListener('click', () => toggle(b.getAttribute('aria-expanded') !== 'true'));
+  s?.addEventListener('click', (e) => { if (e.target === s) toggle(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
+</script>

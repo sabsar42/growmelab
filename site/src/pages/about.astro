@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Team from '../components/Team.astro';
+import { differentiators } from '../data/site';
+---
+<Base title="About Growmelab" description="Growmelab is a creative social media and design studio founded in 2021 by Tazkir, Obayedul Islam and Efat Khan, based in Sylhet, Bangladesh and working mainly with independent UK businesses. Halal-only by choice.">
+  <PageHero crumb="About" eyebrow="The Studio" line1="Creative Support for" line2="Independent Business" text="Growmelab is a social media and design studio founded in 2021. Our team is in Sylhet, Bangladesh, and we mainly work with independent small businesses in the UK." cta={false} />
+
+  <section class="section">
+    <div class="wrap two">
+      <SectionHead eyebrow="What We Believe" line1="Do Fewer Things," line2="and Do Them Well" />
+      <div class="copy reveal">
+        <p>We help independent businesses show up consistently online without it taking over their week. We plan, design and publish content, and nothing goes live until you have approved it.</p>
+        <p>We only work with halal businesses and charities, by choice. It keeps our work focused and our clients in good company.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead eyebrow="The People" line1="Meet the" line2="Founding Team" />
+      <Team />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead eyebrow="How We Work" line1="What You Can" line2="Count On" />
+      <ul class="dl">{differentiators.map((d, i) => <li class="reveal" style={`--d:${(i % 3) * 0.06}s`}><span class="n it">0{i + 1}</span><h3>{d.title}</h3><p>{d.text}</p></li>)}</ul>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .copy { display: grid; gap: 1.2rem; font-size: 1.2rem; color: var(--ink); }
+  .dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .dl li { padding: 1.8rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); display: grid; gap: .6rem; }
+  .dl .n { font-size: 1.5rem; color: var(--green-500); }
+  .dl h3 { font-size: 1.3rem; }
+  @media (max-width: 860px) { .two, .dl { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { wontDo, industries } from '../data/site';
+const fits = industries.filter((i) => ['Halal brands', 'Muslim charities', 'Restaurants and takeaways'].includes(i.title));
+---
+<Base title="Halal marketing and creative for halal brands and Muslim charities" description="Growmelab is a halal-only creative studio. Social media and design for halal businesses, restaurants and Muslim charities in the UK and beyond.">
+  <PageHero crumb="Halal" eyebrow="Halal Marketing" line1="A Creative Partner" line2="That Shares Your Values" text="Growmelab works only with halal businesses and charities. That is a choice we made on purpose, and it shapes who we work with and how." />
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead eyebrow="Who It's For" line1="Made for Businesses" line2="Like Yours" />
+      <div class="g">
+        {fits.map((f, i) => <a class={`reveal ${['c-sage', 'c-mint', 'c-fern'][i % 3]}`} href={f.href} style={`--d:${i * 0.08}s`}><h3>{f.title}</h3><p>{f.text}</p></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <p class="eyebrow reveal">The line we draw</p>
+      <h2 class="reveal">What we <span>won't</span> work on.</h2>
+      <ul class="no">
+        {wontDo.map((w, i) => <li class="reveal" style={`--d:${i * 0.05}s`}>{w}</li>)}
+      </ul>
+      <p class="lede reveal">Saying no keeps our work honest and our clients in good company.</p>
+    </div>
+  </section>
+  <CtaBand title="Work with a studio that shares your values." />
+</Base>
+
+<style>
+  .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .g a { padding: 2rem; border-radius: var(--radius); background: var(--bg); text-decoration: none; display: grid; gap: .8rem; align-content: start; min-height: 220px; transition: transform .4s var(--ease), background .3s; }
+  .g a:hover { transform: translateY(-5px); box-shadow: 0 24px 40px -24px rgba(0,0,0,.35); }
+  .g p { color: var(--sub); }
+  .g h3 { font-size: 1.5rem; color: var(--fg); }
+  .dark { background: var(--ink); color: #c9d6cb; padding-block: var(--section); }
+  .dark .wrap { display: grid; gap: 1.6rem; justify-items: start; }
+  .dark h2 { color: #fff; font-size: clamp(2.6rem, 8vw, 6.5rem); letter-spacing: -.04em; font-weight: 700; }
+  .dark h2 span { color: var(--green-400); }
+  .no { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; width: 100%; }
+  .no li { padding: 1.3rem 1.5rem; border: 1px solid rgba(255,255,255,.18); border-radius: var(--radius-sm); color: #fff; font: 500 1.15rem var(--font-display); }
+  .no li::before { content: '✕'; color: #ffd9a8; margin-right: .8rem; font-size: .85rem; }
+  @media (max-width: 860px) { .g, .no { grid-template-columns: 1fr; } }
+</style>

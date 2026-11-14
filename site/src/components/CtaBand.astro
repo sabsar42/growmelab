@@ -1,0 +1,34 @@
+---
+import { site } from '../data/site';
+interface Props { title?: string; text?: string }
+const {
+  title = 'Get a free sample post for your business.',
+  text = "Tell us about your business and we'll make one post, designed for you, within 48 hours. No card, no contract.",
+} = Astro.props;
+---
+<section class="cta section">
+  <div class="wrap">
+    <div class="panel reveal">
+      <p class="eyebrow">Let's make something matter</p>
+      <h2>{title}</h2>
+      <p class="t">{text}</p>
+      <ul class="ticks"><li>Ready in 48 hours</li><li>No card</li><li>No contract</li><li>Halal-only</li></ul>
+      <div class="row">
+        <a class="btn light" href={site.cta.href}>Get a Free Sample Post <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn light ghost" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .panel { position: relative; overflow: hidden; border-radius: 40px; background: var(--green-600); color: #fff; padding: clamp(2.5rem, 7vw, 6rem); display: grid; gap: 1.4rem; justify-items: start; }
+  .panel::before { content: ''; position: absolute; width: 70%; aspect-ratio: 1; right: -20%; top: -45%; border-radius: 50%; background: radial-gradient(closest-side, rgba(139,192,74,.7), transparent); }
+  .panel::after { content: ''; position: absolute; width: 38%; aspect-ratio: 1; left: -8%; bottom: -30%; border: 2px solid rgba(255,255,255,.18); border-radius: 50%; }
+  .panel > * { position: relative; }
+  .eyebrow { color: #e6f3d8; border-color: rgba(255,255,255,.45); }
+  h2 { color: #fff; font-size: clamp(2.2rem, 6vw, 5rem); font-weight: 700; letter-spacing: -.035em; max-width: 16ch; }
+  .t { max-width: 34rem; font-size: 1.15rem; color: #e6f3d8; }
+  .row { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: .6rem; }
+  .ticks { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; color: #fff; font-weight: 500; }
+  .ticks li::before { content: '✓'; color: var(--green-400); font-weight: 700; margin-right: .45rem; }
+</style>

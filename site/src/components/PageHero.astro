@@ -1,0 +1,23 @@
+---
+import { site } from '../data/site';
+interface Props { eyebrow: string; line1: string; line2: string; text: string; cta?: boolean; crumb?: string }
+const { eyebrow, line1, line2, text, cta = true } = Astro.props;
+---
+<section class="darkhero ph">
+  <div class="wrap hc">
+    <p class="tag reveal">{eyebrow}</p>
+    <h1 class="display reveal" style="--d:.05s">{line1}<br /><span class="it">{line2}</span></h1>
+    <p class="lede reveal" style="--d:.1s">{text}</p>
+    {cta && (
+      <div class="row reveal" style="--d:.15s">
+        <a class="btn" href={site.cta.href}>Get a Free Sample Post <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn ghost" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+    )}
+  </div>
+</section>
+<style>
+  .hc { display: grid; gap: 1.5rem; justify-items: center; }
+  .row { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+  .ph { padding-bottom: clamp(6rem, 10vw, 8rem); }
+</style>

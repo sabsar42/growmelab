@@ -1,0 +1,13 @@
+---
+interface Props { eyebrow?: string; line1: string; line2?: string; text?: string; center?: boolean; tag?: 'h1' | 'h2' }
+const { eyebrow, line1, line2, text, center = false, tag: Tag = 'h2' } = Astro.props;
+---
+<div class:list={['head', { center }]}>
+  {eyebrow && <p class="tag reveal">{eyebrow}</p>}
+  <Tag class={Tag === 'h1' ? 'display reveal' : 'h2 reveal'} style="--d:.05s">{line1}{line2 && <><br /><span class="it">{line2}</span></>}</Tag>
+  {text && <p class="lede reveal" style="--d:.12s">{text}</p>}
+</div>
+<style>
+  .head { display: grid; gap: 1.1rem; margin-bottom: clamp(2rem, 5vw, 3.2rem); }
+  .center { text-align: center; justify-items: center; }
+</style>

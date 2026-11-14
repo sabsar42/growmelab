@@ -1,0 +1,227 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY as string | undefined;
+const categories = ['Restaurant or takeaway', 'Salon, shop or trade', 'Halal brand', 'Muslim charity', 'Other'];
+const needs = ['Social media management', 'Website or landing page', 'UI/UX or app design', 'Meta Ads', 'Not sure yet'];
+const perks = ['One post designed for your business', 'Ready within 48 hours', 'No card, no contract', 'Talk to a real person on WhatsApp'];
+---
+<Base title="Get a free sample post" description="Tell us about your business and we'll make one post, designed for you, within 48 hours. No card, no contract. Contact Growmelab by form, WhatsApp or email.">
+  <section class="darkhero ct">
+    <div class="wrap grid">
+      <aside class="side">
+        <p class="tag">Free Sample Post</p>
+        <h1 class="display">See Your Brand <span class="it">Before You Pay</span></h1>
+        <p class="lede">Tell us about your business and we'll design one post for you within 48 hours. No card, no contract.</p>
+        <ul class="perks">{perks.map((p) => <li>{p}</li>)}</ul>
+        <div class="direct">
+          <p>Prefer to talk first?</p>
+          <a class="wa" href={site.whatsapp} target="_blank" rel="noopener">
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
+            </span>
+            <span><b>WhatsApp</b>{site.whatsappDisplay}</span>
+          </a>
+          <a class="wa" href={`mailto:${site.email}`}>
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+            </span>
+            <span><b>Email</b>{site.email}</span>
+          </a>
+        </div>
+      </aside>
+
+      <form id="cf" class="form" novalidate>
+        <header class="fh">
+          <h2>Request your free post</h2>
+          <p>Takes about a minute. Fields marked <span class="req">*</span> are required.</p>
+        </header>
+
+        <div class="grp" role="group" aria-labelledby="g1">
+          <h3 class="gh" id="g1"><span class="num">1</span>About you</h3>
+          <div class="two">
+            <div class="f">
+              <label for="name">Your name <span class="req">*</span></label>
+              <input id="name" name="name" autocomplete="name" placeholder="e.g. Aisha Rahman" required />
+              <p class="err" data-for="name"></p>
+            </div>
+            <div class="f">
+              <label for="email">Email <span class="req">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@business.co.uk" required />
+              <p class="err" data-for="email"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grp" role="group" aria-labelledby="g2">
+          <h3 class="gh" id="g2"><span class="num">2</span>Your business</h3>
+          <div class="two">
+            <div class="f">
+              <label for="business">Business name <span class="req">*</span></label>
+              <input id="business" name="business" autocomplete="organization" placeholder="e.g. The Spice Kitchen" required />
+              <p class="err" data-for="business"></p>
+            </div>
+            <div class="f">
+              <label for="category">Category <span class="req">*</span></label>
+              <div class="sel">
+                <select id="category" name="category" required>
+                  <option value="">Choose one</option>
+                  {categories.map((c) => <option>{c}</option>)}
+                </select>
+              </div>
+              <p class="err" data-for="category"></p>
+            </div>
+          </div>
+          <div class="f">
+            <label for="link">Website or social profile</label>
+            <input id="link" name="link" inputmode="url" placeholder="instagram.com/yourbusiness" />
+          </div>
+        </div>
+
+        <div class="grp" role="group" aria-labelledby="g3">
+          <h3 class="gh" id="g3"><span class="num">3</span>What you need</h3>
+          <div class="chips" role="group" aria-label="Services you are interested in">
+            {needs.map((n) => (
+              <label class="chip"><input type="checkbox" name="services" value={n} /><span>{n}</span></label>
+            ))}
+          </div>
+          <div class="f">
+            <label for="message">Anything we should know?</label>
+            <textarea id="message" name="message" rows="3" placeholder="Offers, events or the look you like"></textarea>
+          </div>
+        </div>
+
+        <!-- Honeypot: real people never see or fill this -->
+        <div class="hp" aria-hidden="true"><label>Leave blank <input name="website_url" tabindex="-1" autocomplete="off" /></label></div>
+        {sitekey && <div class="cf-turnstile" data-sitekey={sitekey}></div>}
+
+        <button class="btn submit" type="submit"><span class="lbl">Get My Free Sample Post</span> <span class="arr" aria-hidden="true">→</span></button>
+        <p class="fine">We reply within 48 hours and only use your details to answer this request. <a href="/privacy/">Privacy</a></p>
+        <div id="status" role="status" aria-live="polite" hidden></div>
+      </form>
+    </div>
+  </section>
+  {sitekey && <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer is:inline></script>}
+</Base>
+
+<style>
+  .ct { text-align: left; padding-bottom: clamp(6rem, 10vw, 8rem); }
+  .grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+
+  /* Left column */
+  .side { display: grid; gap: 1.5rem; justify-items: start; position: sticky; top: 2rem; padding-top: .5rem; }
+  .side .lede { margin-inline: 0; }
+  .side h1 { font-size: clamp(2.4rem, 4.6vw, 3.6rem); }
+  .perks { display: grid; gap: .75rem; }
+  .perks li { display: flex; gap: .75rem; align-items: center; color: #fff; font-weight: 500; }
+  .perks li::before { content: '✓'; flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: rgba(139,192,74,.2); color: var(--green-400); font-size: .85rem; font-weight: 700; }
+  .direct { display: grid; gap: .7rem; width: 100%; padding-top: 1.4rem; border-top: 1px solid rgba(255,255,255,.14); }
+  .direct > p { color: #cdd8cf; font-size: .95rem; }
+  .wa { display: flex; align-items: center; gap: .9rem; padding: .85rem 1rem; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: #cdd8cf; text-decoration: none; transition: background .25s, border-color .25s; }
+  .wa:hover { background: rgba(255,255,255,.12); border-color: rgba(139,192,74,.5); }
+  .wa .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--green-600); color: #fff; flex: none; }
+  .wa b { display: block; color: #fff; font: 600 1rem var(--font-display); }
+
+  /* Form card */
+  .form { color: var(--ink-soft); background: #fff; border-radius: 28px; padding: clamp(1.5rem, 3.5vw, 2.6rem); display: grid; gap: 1.6rem; box-shadow: 0 40px 90px -40px rgba(0,0,0,.6); }
+  .form .fh h2 { font-size: 1.6rem; color: var(--ink); }
+  .fh p { margin-top: .35rem; font-size: .95rem; }
+  .req { color: var(--green-600); }
+  .grp { min-width: 0; display: grid; gap: 1rem; }
+  .grp + .grp { padding-top: 1.6rem; border-top: 1px solid var(--line); }
+  .form .gh { display: flex; align-items: center; gap: .6rem; font: 700 1.05rem var(--font-display); color: var(--ink); }
+  .num { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: var(--green-100); color: var(--green-700); font-size: .85rem; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .f { display: grid; gap: .45rem; min-width: 0; }
+  label { font: 600 .9rem var(--font-display); color: var(--ink); }
+  input:not([type='checkbox']), select, textarea {
+    width: 100%; font: 400 1rem var(--font-body); color: var(--ink);
+    padding: .9rem 1rem; min-height: 52px; border-radius: 12px;
+    border: 1.5px solid #e6eae2; background: #f7f9f5;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+  }
+  textarea { resize: vertical; min-height: 96px; }
+  ::placeholder { color: #9aa39c; }
+  input:hover, select:hover, textarea:hover { border-color: #cfd8c8; }
+  input:focus, select:focus, textarea:focus { outline: none; background: #fff; border-color: var(--green-500); box-shadow: 0 0 0 4px rgba(139,192,74,.22); }
+  [aria-invalid='true'] { border-color: #c0392b !important; background: #fff7f6 !important; }
+  .err { color: #b3261e; font-size: .84rem; }
+  .err:empty { display: none; }
+  .sel { position: relative; }
+  .sel select { appearance: none; -webkit-appearance: none; padding-right: 2.6rem; cursor: pointer; }
+  .sel::after { content: ''; position: absolute; right: 1.1rem; top: 50%; width: 8px; height: 8px; border-right: 2px solid var(--ink-soft); border-bottom: 2px solid var(--ink-soft); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: .55rem; }
+  .chip { position: relative; cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip span { display: inline-flex; align-items: center; gap: .45rem; padding: .62rem 1rem; border-radius: 999px; border: 1.5px solid #e1e6dc; background: #fff; font: 500 .93rem var(--font-body); color: var(--ink); transition: background .2s, border-color .2s, color .2s; }
+  .chip span::before { content: '+'; font-weight: 600; color: var(--green-600); }
+  .chip:hover span { border-color: var(--green-500); }
+  .chip input:checked + span { background: var(--green-600); border-color: var(--green-600); color: #fff; }
+  .chip input:checked + span::before { content: '✓'; color: #fff; }
+  .chip input:focus-visible + span { outline: 3px solid var(--green-400); outline-offset: 2px; }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .submit { width: 100%; padding: 1.1rem 1.5rem; font-size: 1.08rem; border-radius: 14px; }
+  .fine { font-size: .85rem; text-align: center; color: #6b746d; margin-top: -.6rem; }
+  .fine a { color: var(--green-600); }
+  #status { padding: 1rem 1.1rem; border-radius: 14px; font-weight: 500; }
+  #status.ok { background: var(--green-100); color: var(--green-700); }
+  #status.bad { background: #fdecea; color: #8c1d18; }
+
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } .side { position: static; } }
+  @media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const form = document.getElementById('cf') as HTMLFormElement | null;
+  const status = document.getElementById('status') as HTMLElement;
+  const show = (cls: 'ok' | 'bad', msg: string) => { status.hidden = false; status.className = cls; status.textContent = msg; };
+
+  // Clear an error as soon as the field is corrected
+  form?.addEventListener('input', (e) => {
+    const el = e.target as HTMLInputElement;
+    if (el.getAttribute('aria-invalid') === 'true' && el.value.trim()) {
+      el.setAttribute('aria-invalid', 'false');
+      const err = form.querySelector<HTMLElement>(`[data-for="${el.name}"]`);
+      if (err) err.textContent = '';
+    }
+  });
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    status.hidden = true;
+    const fd = new FormData(form);
+    const data: Record<string, unknown> = Object.fromEntries(fd);
+    data.services = fd.getAll('services');
+
+    let first: HTMLElement | null = null;
+    for (const k of ['name', 'email', 'business', 'category']) {
+      const el = form.elements.namedItem(k) as HTMLInputElement;
+      const err = form.querySelector<HTMLElement>(`[data-for="${k}"]`);
+      let msg = '';
+      if (!String(data[k] || '').trim()) msg = 'Please fill this in.';
+      else if (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data[k]))) msg = 'Please enter a valid email address.';
+      el.setAttribute('aria-invalid', String(!!msg));
+      if (err) err.textContent = msg;
+      if (msg && !first) first = el;
+    }
+    if (first) { first.focus(); return; }
+
+    const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+    const lbl = btn.querySelector('.lbl') as HTMLElement;
+    btn.disabled = true; lbl.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(out.error || 'Something went wrong.');
+      form.reset();
+      show('ok', "Thank you! We've got your details and will send your free sample post within 48 hours.");
+    } catch (err) {
+      show('bad', `${(err as Error).message} You can also WhatsApp or email us directly.`);
+    } finally {
+      btn.disabled = false; lbl.textContent = 'Get My Free Sample Post';
+      (window as any).turnstile?.reset();
+    }
+  });
+</script>
