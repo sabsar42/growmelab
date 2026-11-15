@@ -13,7 +13,7 @@ export const site = {
   instagram: 'https://instagram.com/growmelab',
   behance: 'https://www.behance.net/growmelab',
   dribbble: 'https://dribbble.com/growmelab',
-  cta: { label: 'Get a free sample post', href: '/contact/' },
+  cta: { label: 'Get Free Sample Post', href: '/contact/' },
 };
 
 export const nav = [
@@ -112,7 +112,7 @@ export const team = [
     name: 'Tazkir',
     role: 'Co-founder, Client Partnerships and Operations',
     text: 'Your first contact: onboarding, monthly planning, accounts and client care.',
-    photo: null,
+    photo: 'tazkir',
   },
   {
     name: 'Obayedul Islam',

@@ -95,7 +95,7 @@ const perks = ['One post designed for your business', 'Ready within 48 hours', '
         <div class="hp" aria-hidden="true"><label>Leave blank <input name="website_url" tabindex="-1" autocomplete="off" /></label></div>
         {sitekey && <div class="cf-turnstile" data-sitekey={sitekey}></div>}
 
-        <button class="btn submit" type="submit"><span class="lbl">Get My Free Sample Post</span> <span class="arr" aria-hidden="true">→</span></button>
+        <button class="btn sample submit" type="submit"><span class="lbl">Get My Free Sample Post</span> <span class="arr" aria-hidden="true">→</span></button>
         <p class="fine">We reply within 48 hours and only use your details to answer this request. <a href="/privacy/">Privacy</a></p>
         <div id="status" role="status" aria-live="polite" hidden></div>
       </form>
@@ -105,7 +105,7 @@ const perks = ['One post designed for your business', 'Ready within 48 hours', '
 </Base>
 
 <style>
-  .ct { text-align: left; padding-bottom: clamp(6rem, 10vw, 8rem); }
+  .ct { text-align: left; padding-bottom: clamp(4rem, 7vw, 5.4rem); }
   .grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
 
   /* Left column */
@@ -171,6 +171,13 @@ const perks = ['One post designed for your business', 'Ready within 48 hours', '
 
   @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } .side { position: static; } }
   @media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) {
+    .ct { padding-bottom: 3.8rem; }
+    .side h1 { font-size: 2.1rem; }
+    .form { padding: 1.3rem; border-radius: 22px; gap: 1.3rem; }
+    .grp + .grp { padding-top: 1.3rem; }
+    .submit { padding: 1rem; }
+  }
 </style>
 
 <script>

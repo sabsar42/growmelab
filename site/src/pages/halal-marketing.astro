@@ -33,7 +33,7 @@ const fits = industries.filter((i) => ['Halal brands', 'Muslim charities', 'Rest
 
 <style>
   .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
-  .g a { padding: 2rem; border-radius: var(--radius); background: var(--bg); text-decoration: none; display: grid; gap: .8rem; align-content: start; min-height: 220px; transition: transform .4s var(--ease), background .3s; }
+  .g a { padding: 1.6rem; border-radius: var(--radius); background: var(--bg); text-decoration: none; display: grid; gap: .8rem; align-content: start; min-height: 0; transition: transform .4s var(--ease), background .3s; }
   .g a:hover { transform: translateY(-5px); box-shadow: 0 24px 40px -24px rgba(0,0,0,.35); }
   .g p { color: var(--sub); }
   .g h3 { font-size: 1.5rem; color: var(--fg); }
@@ -45,4 +45,5 @@ const fits = industries.filter((i) => ['Halal brands', 'Muslim charities', 'Rest
   .no li { padding: 1.3rem 1.5rem; border: 1px solid rgba(255,255,255,.18); border-radius: var(--radius-sm); color: #fff; font: 500 1.15rem var(--font-display); }
   .no li::before { content: '✕'; color: #ffd9a8; margin-right: .8rem; font-size: .85rem; }
   @media (max-width: 860px) { .g, .no { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .g a { min-height: 0; padding: 1.3rem; } .dark h2 { font-size: 2.4rem; } .no li { padding: 1rem 1.1rem; } }
 </style>

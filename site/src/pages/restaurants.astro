@@ -49,7 +49,7 @@ const focus = [
 
 <style>
   .g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
-  .g article { padding: 1.8rem; border-radius: var(--radius); background: var(--bg); display: grid; gap: .8rem; align-content: start; min-height: 240px; }
+  .g article { padding: 1.5rem; border-radius: var(--radius); background: var(--bg); display: grid; gap: .8rem; align-content: start; min-height: 0; }
   .g span { font: 600 1.4rem var(--font-serif); font-style: italic; color: var(--acc); }
   .g p { color: var(--sub); }
   .g h3 { font-size: 1.4rem; color: var(--fg); }
@@ -58,4 +58,5 @@ const focus = [
   .posts > div:nth-child(even) { margin-top: 2.5rem; }
   @media (max-width: 960px) { .g { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) { .g { grid-template-columns: 1fr; } .posts > div:nth-child(even) { margin-top: 0; } }
+  @media (max-width: 640px) { .g article { min-height: 0; padding: 1.3rem; } }
 </style>

@@ -8,6 +8,7 @@ const { eyebrow, line1, line2, text, center = false, tag: Tag = 'h2' } = Astro.p
   {text && <p class="lede reveal" style="--d:.12s">{text}</p>}
 </div>
 <style>
-  .head { display: grid; gap: 1.1rem; margin-bottom: clamp(2rem, 5vw, 3.2rem); }
+  .head { display: grid; gap: .85rem; margin-bottom: clamp(1.4rem, 3.4vw, 2.3rem); }
   .center { text-align: center; justify-items: center; }
+  @media (max-width: 640px) { .head { gap: .8rem; margin-bottom: 1.5rem; } }
 </style>

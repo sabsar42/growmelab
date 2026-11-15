@@ -19,7 +19,7 @@ Rebuild https://growmelab.com/ so it **looks and feels like https://www.designmo
 - WhatsApp link: https://wa.me/447441345397?text=Hi%20Growmelab%2C%20I%27d%20like%20a%20free%20sample%20post%20for%20my%20business.
 - **Halal-only by choice.** We do not accept: alcohol and beer, gambling, interest-based finance, adult or dating content, tobacco or vape, pork products. Present this confidently, not apologetically.
 - Trust signals (only these): founded 2021; trusted by Sweet Hut; clients approve every post before publishing.
-- Main conversion: **Get a Free Sample Post**. Secondary: **WhatsApp Us**. Closing offer: "Get a free sample post for your business. Tell us about your business and we'll make one post, designed for you, within 48 hours. No card, no contract."
+- Main conversion: **Get Free Sample Post**. Secondary: **WhatsApp Us**. Closing offer: "Get a free sample post for your business. Tell us about your business and we'll make one post, designed for you, within 48 hours. No card, no contract."
 
 ### Services
 - **Social media marketing:** monthly content strategy, post designs, captions, short-form video where applicable, Facebook / Instagram / TikTok publishing, Meta Ads setup and management, client approval workflow.

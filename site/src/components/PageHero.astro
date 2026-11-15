@@ -10,7 +10,7 @@ const { eyebrow, line1, line2, text, cta = true } = Astro.props;
     <p class="lede reveal" style="--d:.1s">{text}</p>
     {cta && (
       <div class="row reveal" style="--d:.15s">
-        <a class="btn" href={site.cta.href}>Get a Free Sample Post <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn sample" href={site.cta.href}>Get Free Sample Post <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn ghost" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp us</a>
       </div>
     )}
@@ -19,5 +19,6 @@ const { eyebrow, line1, line2, text, cta = true } = Astro.props;
 <style>
   .hc { display: grid; gap: 1.5rem; justify-items: center; }
   .row { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
-  .ph { padding-bottom: clamp(6rem, 10vw, 8rem); }
+  .ph { padding-bottom: clamp(4rem, 7vw, 5.4rem); }
+  @media (max-width: 640px) { .hc { gap: 1.1rem; } .ph { padding-bottom: 3.6rem; } }
 </style>

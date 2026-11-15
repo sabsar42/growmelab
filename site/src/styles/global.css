@@ -49,7 +49,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     radial-gradient(ellipse 70% 55% at 50% -5%, rgba(84, 138, 61, .75), transparent 70%),
     radial-gradient(circle at 50% 100%, rgba(139, 192, 74, .12), transparent 55%),
     linear-gradient(180deg, #0f2a0b 0%, var(--dark) 100%);
-  padding: clamp(6.5rem, 12vw, 8.5rem) 0 clamp(5rem, 9vw, 7rem);
+  padding: clamp(5.4rem, 10vw, 6.8rem) 0 clamp(3.6rem, 6.5vw, 4.8rem);
 }
 .darkhero::before {
   content: ''; position: absolute; inset: 0; z-index: -1; opacity: .5;
@@ -86,7 +86,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .btn:hover .arr { transform: translateX(4px); }
 .btn.ghost { --bg: transparent; --fg: var(--green-600); --bd: var(--green-500); box-shadow: none; }
 .btn.ghost:hover { --bg: var(--green-600); --fg: #fff; filter: none; }
-.darkhero .btn.ghost, .btn.light.ghost { --fg: #fff; --bd: rgba(255,255,255,.45); }
+.darkhero .btn.ghost, .btn.light.ghost { --bg: transparent; --fg: #fff; --bd: rgba(255,255,255,.45); }
 .darkhero .btn.ghost:hover, .btn.light.ghost:hover { --bg: rgba(255,255,255,.14); --fg: #fff; }
 .btn.light { --bg: #fff; --fg: var(--green-800); --bd: #fff; box-shadow: none; }
 .btn.sm { padding: .6rem 1.05rem; font-size: .92rem; }
@@ -107,3 +107,43 @@ html.js .reveal.in { opacity: 1; transform: none; }
 /* Pages that end on a dark hero (contact, 404) run straight into the dark footer */
 main > .darkhero:last-child::after { display: none; }
 main:has(> .darkhero:last-child) + footer { border-radius: 0; }
+
+/* Gradient accent words inside headings (light backgrounds use a deeper green) */
+:is(h1, h2) .it {
+  background: linear-gradient(95deg, #2c6a18 0%, #4ea02b 55%, #7ec146 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+/* On dark backgrounds the same idea in lighter greens */
+:is(.darkhero, .dark, .halal, .ftr, .panel) :is(h1, h2) .it {
+  background-image: linear-gradient(95deg, #d9f5a8 0%, #7ec146 60%, #4fb06a 100%);
+}
+
+/* ---- Phones: tighter rhythm, smaller type, nothing wider than the screen ---- */
+@media (max-width: 640px) {
+  :root { --section: 3.1rem; --fs-hero: 2.2rem; --fs-h2: 1.85rem; --fs-h3: 1.2rem; --radius: 20px; --gutter: 1.15rem; }
+  body { font-size: 1rem; line-height: 1.55; }
+  .darkhero { padding: 5.2rem 0 3.6rem; }
+  .darkhero::after { height: 28px; border-radius: 28px 28px 0 0; }
+  .btn { padding: .8rem 1.25rem; font-size: .98rem; }
+  .lede { font-size: 1.02rem; }
+  .tag, .eyebrow { font-size: .82rem; padding: .22rem .75rem; }
+}
+
+/* The main call to action: bright lime, dark text, soft pulse and a light sweep */
+.btn.sample {
+  --bg: linear-gradient(135deg, #8fd44f 0%, #c9f26e 55%, #86cf48 100%); --fg: #0d2308; --bd: rgba(255,255,255,.6);
+  position: relative; overflow: hidden; font-weight: 700; letter-spacing: .005em;
+  box-shadow: 0 14px 34px -10px rgba(126,193,70,.8), 0 0 0 0 rgba(126,193,70,.5), inset 0 1px 0 rgba(255,255,255,.8);
+  animation: samplePulse 2.8s ease-in-out infinite;
+}
+.btn.sample::before { content: '\2726'; font-size: .95em; }
+.btn.sample::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.65), transparent); transform: skewX(-20deg);
+  animation: sampleShine 3.6s ease-in-out infinite;
+}
+.btn.sample:hover { filter: brightness(1.06) saturate(1.1); }
+@keyframes samplePulse { 50% { box-shadow: 0 16px 38px -8px rgba(126,193,70,.9), 0 0 0 9px rgba(126,193,70,0), inset 0 1px 0 rgba(255,255,255,.8); } }
+@keyframes sampleShine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+.btn.sample.submit { --fg: #0d2308; }

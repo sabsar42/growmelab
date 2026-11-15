@@ -13,7 +13,7 @@ const more = [
 ---
 <!-- Logo sits centred on the dark hero; navigation is a floating pill fixed to the bottom, as in the reference -->
 <a href="/" class="toplogo" aria-label="Growmelab home">
-  <img src="/logo-light.png" alt="Growmelab" width="144" height="60" />
+  <img src="/logo-light.svg" alt="Growmelab" width="130" height="48" />
 </a>
 
 <nav class="dock" aria-label="Main">
@@ -57,8 +57,8 @@ const more = [
     text-shadow: 0 1px 8px rgba(0,0,0,.35);
   }
   .dock a:hover, .dock button:hover, .dock a[aria-current]:not(.hot) { background: rgba(255,255,255,.16); }
-  .dock .hot { background: linear-gradient(135deg, rgba(62,122,35,.92), rgba(84,138,61,.85)); border: 1px solid rgba(255,255,255,.35); box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
-  .dock .hot:hover { background: linear-gradient(135deg, var(--green-500), var(--green-400)); }
+  .dock .hot { color: #0d2308; text-shadow: none; background: linear-gradient(135deg, #8fd44f, #c9f26e 60%, #86cf48); border: 1px solid rgba(255,255,255,.6); box-shadow: 0 8px 22px -8px rgba(126,193,70,.9), inset 0 1px 0 rgba(255,255,255,.8); }
+  .dock .hot:hover { filter: brightness(1.07); background: linear-gradient(135deg, #8fd44f, #c9f26e 60%, #86cf48); }
   @supports not (backdrop-filter: blur(1px)) { .dock { background: rgba(6, 11, 5, .92); } }
 
   .msheet { position: fixed; inset: 0; z-index: 90; background: rgba(6, 11, 5, .6); backdrop-filter: blur(6px); display: grid; align-items: end; justify-items: center; padding: 1rem 1rem 6.2rem; }

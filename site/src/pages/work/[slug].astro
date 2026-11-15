@@ -54,7 +54,7 @@ const d = p.data;
 </Base>
 
 <style>
-  .top { padding-bottom: clamp(8rem, 14vw, 11rem); }
+  .top { padding-bottom: clamp(6rem, 11vw, 8rem); }
   .top::after { display: none; }
   .hc { display: grid; gap: 1.2rem; justify-items: center; }
   .crumb a { color: var(--green-400); text-decoration: none; font-weight: 600; }
@@ -70,4 +70,5 @@ const d = p.data;
   .h2 { margin: 1rem 0 2.5rem; }
   .more { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
   @media (max-width: 800px) { .more, .facts { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .top { padding-bottom: 6rem; } .frame { border-radius: 20px; } .facts div { padding: 1rem 1.2rem; } }
 </style>

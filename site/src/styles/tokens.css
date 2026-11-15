@@ -7,10 +7,10 @@
   --green-700: #2d5a18;
   --green-600: #3e7a23; /* primary */
   --green-500: #548a3d;
-  --green-400: #8bc04a; /* leaf green from logo */
+  --green-400: #7ec146; /* leaf green from logo */
   --green-100: #e6f3d8;
   --green-50: #f4f9ee;
-  --navy-700: #1b337b; /* logo navy */
+  --navy-700: #254083; /* logo navy */
   --ink: #0a0a0a;
   --ink-soft: #3b423c;
   --line: #e4e8e0;
@@ -45,7 +45,7 @@
   /* Layout */
   --wrap: 1250px;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
-  --section: clamp(4rem, 9vw, 7.5rem);
+  --section: clamp(2.8rem, 6vw, 4.6rem);
   --radius: 24px;
   --radius-sm: 14px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
