@@ -39,7 +39,7 @@ Key constraints from the client:
 </tr>
 </table>
 
-![The team section](docs/team.jpg)
+![Selected work section](docs/work.jpg)
 
 ## Design approach
 
