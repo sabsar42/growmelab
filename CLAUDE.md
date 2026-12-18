@@ -13,16 +13,16 @@ Rebuild https://growmelab.com/ so it **looks and feels like https://www.designmo
 
 ## Business facts (use verbatim, never invent more)
 
-- Growmelab: creative social media and design studio. Founded 2021. Team in Sylhet, Bangladesh. Main market: UK independent small businesses; clients outside the UK are welcome.
+- Growmelab: creative social media and design studio. Founded 2021. We work remotely with businesses in the UK, US and Australia (use this sentence; do not name the team's city on the site). Main market: UK independent small businesses.
 - Email: tazkir@growmelab.com
 - WhatsApp: +44 7441 345397
-- WhatsApp link: https://wa.me/447441345397?text=Hi%20Growmelab%2C%20I%27d%20like%20a%20free%20sample%20post%20for%20my%20business.
+- WhatsApp link: https://wa.me/447441345397?text=Hi%20Growmelab%2C%20I%27d%20like%20a%20free%20mockup%20for%20my%20business.
 - **Halal-only by choice.** We do not accept: alcohol and beer, gambling, interest-based finance, adult or dating content, tobacco or vape, pork products. Present this confidently, not apologetically.
 - Trust signals (only these): founded 2021; trusted by Sweet Hut; clients approve every post before publishing.
-- Main conversion: **Get Free Sample Post**. Secondary: **WhatsApp Us**. Closing offer: "Get a free sample post for your business. Tell us about your business and we'll make one post, designed for you, within 48 hours. No card, no contract."
+- Main conversion: **Get Free Mockup** ("free mockup within 48 hours"; never "free sample post"). Secondary: **WhatsApp Us**. Closing offer: "Get a free mockup within 48 hours. Tell us about your business and we'll design a free mockup for you within 48 hours. No card, no contract."
 
 ### Services
-- **Social media marketing:** monthly content strategy, post designs, captions, short-form video where applicable, Facebook / Instagram / TikTok publishing, Meta Ads setup and management, client approval workflow.
+- **Social media marketing:** monthly content strategy, post designs, captions, short-form video where applicable, Facebook and Instagram publishing (no TikTok), Meta Ads setup and management, client approval workflow.
 - **UI/UX and website design:** website design, landing pages, Shopify product pages, app screens, digital experiences.
 
 ### Industries
@@ -30,24 +30,25 @@ Restaurants and takeaways; salons, shops and trades; halal brands; Muslim charit
 
 ### Process
 1. Tell us about your business.
-2. Receive a free sample post within 48 hours.
-3. Choose a suitable plan.
+2. Receive a free mockup within 48 hours.
+3. Choose a suitable plan (a 14-day free trial of Starter or Growth is offered after a free 15-minute call).
 4. We plan, design and publish your content after your approval.
 
 ### Why Growmelab
 Halal-only by choice; client approval before publishing; consistent monthly content; creative support; simple communication; less work for the business owner.
 
 ### Pricing (three plans; NO prices)
-- **Starter:** 8 designed posts with captions; Facebook and Instagram; monthly content plan; client approval; 14-day free trial.
-- **Growth:** 12 designed posts with captions; Facebook, Instagram and TikTok; Meta Ads setup and management; monthly content plan; client approval; 14-day free trial.
-- **Scale:** 16 designed posts with captions; Facebook, Instagram and TikTok; Meta Ads management; Google Business Profile updates; short videos; one additional design per month.
-- Quoted in GBP, USD or AUD. Ad budget is paid separately by the client. Plans are paid monthly in advance. Do not invent prices.
+- **Starter:** 3 designed posts a week with captions and hashtags; Facebook and Instagram; one-time profile refresh; short monthly summary.
+- **Growth** (marked "Most popular"): everything in Starter, plus 4 posts a week; 2 short videos a month; Facebook and Instagram ads managed (ad budget paid separately); weekly Google Business Profile post.
+- **Pro:** everything in Growth, plus 6 posts a week; 4 short videos a month; a monthly 15-minute review call; priority turnaround.
+- Payment line: "Paid every 4 weeks in advance. No long contract." Quoted in GBP, USD or AUD. Ad budget is paid separately by the client. Do not invent prices.
+- Free trial: a 14-day free trial of Starter or Growth is offered after a free 15-minute call. Do not say "any business" can try it.
 
 ### Example work (inspect real assets before choosing)
 Restaurant "Biryani Night"; charity "Ramadan Appeal"; fashion "Winter Collection"; salon "Bridal Season Bookings"; a restaurant website; a Shopify product page. Categories: Social Media, Websites, UI/UX, Branding.
 
 ### FAQ topics
-What won't you do? How quickly do I get my free sample post? Can I talk to someone first? Is there a free trial? How do I pay? Do you work outside the UK? (Improve the wording.)
+What won't you do? How quickly do I get my free mockup? Can I talk to someone first? Is there a free trial? How do I pay? Do you work outside the UK? (Improve the wording.)
 
 ## Stack
 

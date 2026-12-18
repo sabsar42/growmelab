@@ -37,7 +37,7 @@ export const services = [
       'Social media post designs',
       'Captions',
       'Short-form video where applicable',
-      'Facebook, Instagram and TikTok publishing',
+      'Facebook and Instagram publishing',
       'Meta Ads setup and management',
       'Client approval workflow',
     ],
