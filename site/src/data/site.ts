@@ -5,15 +5,15 @@ export const site = {
   email: 'tazkir@growmelab.com',
   whatsappDisplay: '+44 7441 345397',
   whatsapp:
-    'https://wa.me/447441345397?text=Hi%20Growmelab%2C%20I%27d%20like%20a%20free%20sample%20post%20for%20my%20business.',
+    'https://wa.me/447441345397?text=Hi%20Growmelab%2C%20I%27d%20like%20a%20free%20mockup%20for%20my%20business.',
   founded: 2021,
-  base: 'Sylhet, Bangladesh',
+  reach: 'We work remotely with businesses in the UK, US and Australia.',
   market: 'United Kingdom',
   facebook: 'https://facebook.com/growmelab',
   instagram: 'https://instagram.com/growmelab',
   behance: 'https://www.behance.net/growmelab',
   dribbble: 'https://dribbble.com/growmelab',
-  cta: { label: 'Get Free Sample Post', href: '/contact/' },
+  cta: { label: 'Get Free Mockup', href: '/contact/' },
 };
 
 export const nav = [
@@ -83,8 +83,8 @@ export const industries = [
 
 export const process = [
   { n: '01', title: 'Tell us about your business', text: 'Share a few details through the form or WhatsApp.' },
-  { n: '02', title: 'Receive a free sample post', text: 'We design one post for you within 48 hours.' },
-  { n: '03', title: 'Choose a suitable plan', text: 'Pick the plan that fits, with a 14-day free trial on Starter and Growth.' },
+  { n: '02', title: 'Receive a free mockup', text: 'We design a free mockup for you within 48 hours.' },
+  { n: '03', title: 'Choose a suitable plan', text: 'Pick the plan that fits. After a free 15-minute call, we offer a 14-day free trial of Starter or Growth.' },
   { n: '04', title: 'We plan, design and publish', text: 'Every post is approved by you before it goes live.' },
 ];
 

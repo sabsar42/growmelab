@@ -2,8 +2,8 @@
 import { site } from '../data/site';
 interface Props { title?: string; text?: string }
 const {
-  title = 'Get a free sample post for your business.',
-  text = "Tell us about your business and we'll make one post, designed for you, within 48 hours. No card, no contract.",
+  title = 'Get a free mockup within 48 hours.',
+  text = "Tell us about your business and we'll design a free mockup for you within 48 hours. No card, no contract.",
 } = Astro.props;
 ---
 <section class="cta section">
@@ -14,7 +14,7 @@ const {
       <p class="t">{text}</p>
       <ul class="ticks"><li>Ready in 48 hours</li><li>No card</li><li>No contract</li><li>Halal-only</li></ul>
       <div class="row">
-        <a class="btn sample" href={site.cta.href}>Get Free Sample Post <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn sample" href={site.cta.href}>Get Free Mockup <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn light ghost" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp us</a>
       </div>
     </div>

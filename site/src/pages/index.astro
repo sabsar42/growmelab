@@ -13,11 +13,11 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 const real = projects.filter((p) => p.data.image);
 const featured = real.filter((p) => p.data.featured);
 const workThemes = ['c-lime', 'c-mint', 'c-fern', 'c-sage', 'c-leaf'];
-const facts = ['Founded 2021', 'Halal-only, by choice', 'Trusted by Sweet Hut', 'You approve every post', 'Free sample in 48 hours', 'No card, no contract'];
+const facts = ['Founded 2021', 'Halal-only, by choice', 'Trusted by Sweet Hut', 'You approve every post', 'Free mockup within 48 hours', 'No card, no contract'];
 ---
 <Base
   title="Growmelab | Social media and design studio for UK small businesses"
-  description="Growmelab plans, designs and posts your social media every month, and designs websites and UI. Halal-only, by choice. Get a free sample post within 48 hours."
+  description="Growmelab plans, designs and posts your social media every month, and designs websites and UI. Halal-only, by choice. Get a free mockup within 48 hours."
 >
   <!-- HERO -->
   <section class="darkhero hero">
@@ -25,9 +25,9 @@ const facts = ['Founded 2021', 'Halal-only, by choice', 'Trusted by Sweet Hut', 
       <p class="trust reveal"><span class="star" aria-hidden="true">✦</span> Trusted by Sweet Hut · Founded 2021</p>
       <p class="kick reveal" style="--d:.04s">Social media and design studio for UK small businesses</p>
       <h1 class="display reveal" style="--d:.08s">We <span class="it">Design</span> Social<br />Media That <span class="it">Grows</span><br />Your Business</h1>
-      <p class="pill reveal" style="--d:.12s">Halal-only · You approve every post · Free sample in 48 hours</p>
+      <p class="pill reveal" style="--d:.12s">Halal-only · You approve every post · Free mockup within 48 hours</p>
       <div class="row reveal" style="--d:.16s">
-        <a class="btn sample" href={site.cta.href}>Get Free Sample Post <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn sample" href={site.cta.href}>Get Free Mockup <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn ghost" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp us</a>
       </div>
     </div>
@@ -165,7 +165,7 @@ const facts = ['Founded 2021', 'Halal-only, by choice', 'Trusted by Sweet Hut', 
   <!-- PRICING -->
   <section class="section price" id="plans">
     <div class="wrap">
-      <SectionHead center eyebrow="Plans" line1="Pick a Plan," line2="Keep the Sample" text="Start with a free sample post, then choose the plan that fits." />
+      <SectionHead center eyebrow="Plans" line1="Pick a Plan," line2="Keep the Mockup" text="Start with a free mockup within 48 hours, then choose the plan that fits." />
       <Plans />
     </div>
   </section>

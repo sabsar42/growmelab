@@ -6,20 +6,24 @@ const plans = (await getCollection('plans')).sort((a, b) => a.data.order - b.dat
 <div class="plans">
   {plans.map((p, i) => (
     <article class:list={['plan', 'reveal', { hl: p.data.highlight }]} style={`--d:${i * 0.08}s`}>
+      {p.data.highlight && <p class="badge">Most popular</p>}
       <h3>{p.data.name}</h3>
       <p class="tag">{p.data.tagline}</p>
-      <ul>{p.data.features.map((f) => <li>{f}</li>)}</ul>
-      <a class={p.data.highlight ? 'btn light' : 'btn ghost'} href={site.cta.href}>Start with a free sample <span class="arr" aria-hidden="true">→</span></a>
+      <ul>{p.data.features.map((f) => <li class:list={{ lead: f.endsWith(':') }}>{f}</li>)}</ul>
+      <a class={p.data.highlight ? 'btn light' : 'btn ghost'} href={site.cta.href}>Get Free Mockup <span class="arr" aria-hidden="true">→</span></a>
     </article>
   ))}
 </div>
-<p class="note reveal">Pricing is quoted in GBP, USD or AUD. Plans are paid monthly in advance. Ad budget is paid separately by you. <a href="/contact/">Ask for a quote</a>.</p>
+<p class="note reveal">Paid every 4 weeks in advance. No long contract. Pricing is quoted in GBP, USD or AUD, and ad budget is paid separately by you. A 14-day free trial of Starter or Growth is offered after a free 15-minute call. <a href="/contact/">Ask for a quote</a>.</p>
 <style>
   .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; align-items: stretch; }
   .plan { display: flex; flex-direction: column; gap: .8rem; padding: clamp(1.3rem, 2.4vw, 1.9rem); border-radius: var(--radius); border: 1px solid var(--line); background: #fff; }
   .plan h3 { font-size: 1.7rem; }
-  ul { display: grid; gap: .7rem; margin-block: .4rem .9rem; flex: 1; }
+  .badge { align-self: flex-start; padding: .25rem .7rem; border-radius: 999px; background: var(--green-400); color: var(--green-800); font-size: .8rem; font-weight: 700; letter-spacing: .02em; }
+  ul { display: grid; gap: .7rem; margin-block: .4rem .9rem; flex: 1; align-content: start; }
   li { padding-left: 1.7rem; position: relative; }
+  li.lead { padding-left: 0; font-weight: 600; }
+  li.lead::before { display: none; }
   li::before { content: ''; position: absolute; left: 0; top: .5em; width: 12px; height: 7px; border-left: 2.5px solid var(--green-500); border-bottom: 2.5px solid var(--green-500); transform: rotate(-45deg); }
   .hl { background: var(--ink); color: #c9d6cb; border-color: var(--ink); }
   .hl h3 { color: #fff; } .hl li::before { border-color: var(--green-400); }

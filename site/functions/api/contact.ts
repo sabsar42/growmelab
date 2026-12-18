@@ -49,7 +49,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     return json({ error: 'The form is not set up yet.' }, 503);
   }
 
-  const html = `<h2>New free sample post request</h2>
+  const html = `<h2>New free mockup request</h2>
 <p><b>Name:</b> ${esc(name)}<br><b>Business:</b> ${esc(business)}<br><b>Email:</b> ${esc(email)}<br>
 <b>Website/social:</b> ${esc(link) || '-'}<br><b>Category:</b> ${esc(category)}<br>
 <b>Needs:</b> ${services.map(esc).join(', ') || '-'}</p><p>${esc(message).replace(/\n/g, '<br>') || '-'}</p>`;
@@ -57,7 +57,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: env.CONTACT_FROM, to: [env.CONTACT_TO], reply_to: email, subject: `Free sample request: ${business}`, html }),
+    body: JSON.stringify({ from: env.CONTACT_FROM, to: [env.CONTACT_TO], reply_to: email, subject: `Free mockup request: ${business}`, html }),
   });
   if (!res.ok) {
     console.error('Resend error', res.status, await res.text());

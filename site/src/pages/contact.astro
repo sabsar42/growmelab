@@ -4,15 +4,15 @@ import { site } from '../data/site';
 const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY as string | undefined;
 const categories = ['Restaurant or takeaway', 'Salon, shop or trade', 'Halal brand', 'Muslim charity', 'Other'];
 const needs = ['Social media management', 'Website or landing page', 'UI/UX or app design', 'Meta Ads', 'Not sure yet'];
-const perks = ['One post designed for your business', 'Ready within 48 hours', 'No card, no contract', 'Talk to a real person on WhatsApp'];
+const perks = ['A mockup designed for your business', 'Ready within 48 hours', 'No card, no contract', 'Talk to a real person on WhatsApp'];
 ---
-<Base title="Get a free sample post" description="Tell us about your business and we'll make one post, designed for you, within 48 hours. No card, no contract. Contact Growmelab by form, WhatsApp or email.">
+<Base title="Get a free mockup within 48 hours" description="Tell us about your business and we'll design a free mockup for you within 48 hours. No card, no contract. Contact Growmelab by form, WhatsApp or email.">
   <section class="darkhero ct">
     <div class="wrap grid">
       <aside class="side">
-        <p class="tag">Free Sample Post</p>
+        <p class="tag">Free Mockup</p>
         <h1 class="display">See Your Brand <span class="it">Before You Pay</span></h1>
-        <p class="lede">Tell us about your business and we'll design one post for you within 48 hours. No card, no contract.</p>
+        <p class="lede">Tell us about your business and we'll design a free mockup for you within 48 hours. No card, no contract.</p>
         <ul class="perks">{perks.map((p) => <li>{p}</li>)}</ul>
         <div class="direct">
           <p>Prefer to talk first?</p>
@@ -95,7 +95,7 @@ const perks = ['One post designed for your business', 'Ready within 48 hours', '
         <div class="hp" aria-hidden="true"><label>Leave blank <input name="website_url" tabindex="-1" autocomplete="off" /></label></div>
         {sitekey && <div class="cf-turnstile" data-sitekey={sitekey}></div>}
 
-        <button class="btn sample submit" type="submit"><span class="lbl">Get My Free Sample Post</span> <span class="arr" aria-hidden="true">→</span></button>
+        <button class="btn sample submit" type="submit"><span class="lbl">Get My Free Mockup</span> <span class="arr" aria-hidden="true">→</span></button>
         <p class="fine">We reply within 48 hours and only use your details to answer this request. <a href="/privacy/">Privacy</a></p>
         <div id="status" role="status" aria-live="polite" hidden></div>
       </form>
@@ -223,11 +223,11 @@ const perks = ['One post designed for your business', 'Ready within 48 hours', '
       const out = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(out.error || 'Something went wrong.');
       form.reset();
-      show('ok', "Thank you! We've got your details and will send your free sample post within 48 hours.");
+      show('ok', "Thank you! We've got your details and will send your free mockup within 48 hours.");
     } catch (err) {
       show('bad', `${(err as Error).message} You can also WhatsApp or email us directly.`);
     } finally {
-      btn.disabled = false; lbl.textContent = 'Get My Free Sample Post';
+      btn.disabled = false; lbl.textContent = 'Get My Free Mockup';
       (window as any).turnstile?.reset();
     }
   });
