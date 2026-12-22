@@ -13,6 +13,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 const real = projects.filter((p) => p.data.image);
 const featured = real.filter((p) => p.data.featured);
 const workThemes = ['c-lime', 'c-mint', 'c-fern', 'c-sage', 'c-leaf'];
+const realQuotes = testimonials.filter((t) => !t.placeholder);
 const facts = ['Founded 2021', 'Halal-only, by choice', 'Trusted by Sweet Hut', 'You approve every post', 'Free mockup within 48 hours', 'No card, no contract'];
 ---
 <Base
@@ -170,12 +171,13 @@ const facts = ['Founded 2021', 'Halal-only, by choice', 'Trusted by Sweet Hut', 
     </div>
   </section>
 
-  <!-- TESTIMONIALS -->
+  <!-- TESTIMONIALS: hidden until site.ts has a quote without `placeholder: true` -->
+  {realQuotes.length > 0 && (
   <section class="section tst">
     <div class="wrap">
       <SectionHead eyebrow="Client Stories" line1="What Clients" line2="Say About Us" />
       <div class="tgrid">
-        {testimonials.map((t, i) => (
+        {realQuotes.map((t, i) => (
           <figure class="tc reveal" style={`--d:${i * 0.1}s`}>
             <div class="face" aria-hidden="true"></div>
             <figcaption>
@@ -188,6 +190,7 @@ const facts = ['Founded 2021', 'Halal-only, by choice', 'Trusted by Sweet Hut', 
       </div>
     </div>
   </section>
+  )}
 
   <!-- FAQ -->
   <section class="section faqs">
