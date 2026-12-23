@@ -1,5 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
@@ -8,6 +7,8 @@ import PointList from '../components/PointList.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { site } from '../data/site';
+import { getProjects } from '../data/projects';
+const intro = 'Digital that looks the part. We design and build websites and landing pages, and design product pages and app screens, so the next step is always clear.';
 const designs = [
   { t: 'Business websites', d: 'A clear home for your services, contact details and work.' },
   { t: 'Landing pages', d: 'One page for one goal, such as an offer, a launch or an ad campaign.' },
@@ -25,10 +26,10 @@ const questions = [
   { question: 'Can you redesign my current website?', answer: "Yes. Send us the link and tell us what isn't working." },
   { question: 'How much does a website cost?', answer: "It depends on the number of pages and what they need to do. Tell us what you have in mind and we'll send you a quote." },
 ];
-const work = (await getCollection('projects')).filter((p) => p.data.image).sort((a, b) => a.data.order - b.data.order).slice(0, 6);
+const work = (await getProjects()).filter((p) => p.data.image).slice(0, 6);
 ---
-<Base title="Website Design for Small Businesses" description="Website design and build, landing pages, Shopify product pages and app screens for small businesses. Clear layouts that show visitors what to do next.">
-  <PageHero crumb="Design" eyebrow="Websites and UI/UX" line1="Website Design" line2="for Small Businesses" text="Digital that looks the part. We design and build websites and landing pages, and design product pages and app screens, so the next step is always clear." />
+<Base title="Website Design for Small Businesses" description="Website design and build, landing pages, Shopify product pages and app screens for small businesses. Clear layouts that show visitors what to do next." crumb="Website and UI/UX Design" service={{ name: 'Website Design for Small Businesses', type: 'Website design', description: intro }}>
+  <PageHero crumb="Design" eyebrow="Websites and UI/UX" line1="Website Design" line2="for Small Businesses" text={intro} />
 
   <section class="section">
     <div class="wrap">
@@ -49,7 +50,7 @@ const work = (await getCollection('projects')).filter((p) => p.data.image).sort(
 
   <section class="section tint">
     <div class="wrap">
-      <SectionHead eyebrow="Selected Design" line1="Screens," line2="Considered" text="Recent website and product design. More of our UI/UX work is on Behance and Dribbble." />
+      <SectionHead eyebrow="Selected Design" line1="Screens," line2="Considered" text="Selected website and app designs. More of our UI/UX work is on Behance and Dribbble." />
       <div class="g">
         {work.map((p, i) => <ProjectCard slug={p.id} {...p.data} ratio="4 / 3" delay={i * 0.08} />)}
       </div>

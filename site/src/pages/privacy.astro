@@ -2,25 +2,28 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 ---
-<Base title="Privacy policy" description="How Growmelab handles the information you share with us.">
+<Base title="Privacy policy" description="How Growmelab handles the information you share with us." crumb="Privacy policy">
   <section class="darkhero short">
     <div class="wrap"><p class="tag">Legal</p><h1 class="display">Privacy <span class="it">policy</span></h1></div>
   </section>
   <section class="section">
     <div class="wrap narrow">
-      <p class="notice">
-        <b>Migration note (remove before launch):</b> the existing policy text from growmelab.com could not be retrieved
-        (its certificate has expired). Paste the original wording into this page so no legal content is lost.
-        Nothing below has been written as legal advice.
-      </p>
       <h2>Information you send us</h2>
       <p>
         When you use our contact form, we receive the details you enter: your name, business name, email address,
         website or social profile, business category, the services you are interested in, and any message you write.
-        We use this only to reply to your enquiry.
       </p>
-      <h2>Contact</h2>
-      <p>For questions about your information, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <p>
+        When you send our contact form, a service called Resend delivers your details to our email inbox, which is
+        hosted by Zoho. We use your details to reply to you.
+      </p>
+      <h2>Visitor statistics</h2>
+      <p>We use Cloudflare Web Analytics to see how many people visit our site and how well it performs.</p>
+      <h2>Your information</h2>
+      <p>
+        To ask what information we hold about you, or to have it deleted,
+        email <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
     </div>
   </section>
 </Base>
@@ -31,5 +34,4 @@ import { site } from '../data/site';
   .narrow { max-width: 760px; display: grid; gap: 1.2rem; }
   h2 { font-size: 1.5rem; margin-top: 1rem; }
   a { color: var(--green-600); font-weight: 600; }
-  .notice { padding: 1rem 1.2rem; border-radius: 14px; background: var(--sand); color: var(--ink); font-size: .95rem; }
 </style>

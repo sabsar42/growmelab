@@ -21,9 +21,9 @@
      so every card has matching contrast and still reads as its own card. */
   --card-lime-bg: #e7f4d6;  --card-lime-fg: #14270f; --card-lime-sub: #3d4f33; --card-lime-acc: #3e7a23;
   --card-sage-bg: #d8e8c8;  --card-sage-fg: #14270f; --card-sage-sub: #3d4f33; --card-sage-acc: #2f6a18;
-  --card-mint-bg: #d9efe2;  --card-mint-fg: #14270f; --card-mint-sub: #38524a; --card-mint-acc: #2a7a52;
-  --card-fern-bg: #e0eab9;  --card-fern-fg: #14270f; --card-fern-sub: #46512a; --card-fern-acc: #4f7a14;
-  --card-leaf-bg: #cde6b0;  --card-leaf-fg: #14270f; --card-leaf-sub: #3d4f2a; --card-leaf-acc: #3e7a23;
+  --card-mint-bg: #d9efe2;  --card-mint-fg: #14270f; --card-mint-sub: #38524a; --card-mint-acc: #226543;
+  --card-fern-bg: #e0eab9;  --card-fern-fg: #14270f; --card-fern-sub: #46512a; --card-fern-acc: #41660f;
+  --card-leaf-bg: #cde6b0;  --card-leaf-fg: #14270f; --card-leaf-sub: #3d4f2a; --card-leaf-acc: #2f6a18;
 
   /* Legacy names, mapped onto the new set */
   --pastel-lime: var(--card-lime-bg);

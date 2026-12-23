@@ -3,8 +3,8 @@ import '../styles/global.css';
 import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-interface Props { title: string; description: string; noindex?: boolean }
-const { title, description, noindex } = Astro.props;
+import type { ComponentProps } from 'astro/types';
+type Props = ComponentProps<typeof SEO>;
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -15,7 +15,7 @@ const { title, description, noindex } = Astro.props;
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <SEO title={title} description={description} noindex={noindex} />
+    <SEO {...Astro.props} />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>

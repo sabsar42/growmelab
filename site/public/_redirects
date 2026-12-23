@@ -1,2 +1,21 @@
-# URLs are unchanged from the old site, so no redirects are needed yet.
-# Add lines like:  /old-path/  /new-path/  301
+# Short addresses people may guess or have saved: permanent
+/social-media    /social-media-marketing/  301
+/social-media/   /social-media-marketing/  301
+/halal           /halal-marketing/         301
+/halal/          /halal-marketing/         301
+/design          /website-design/          301
+/design/         /website-design/          301
+
+# Unpublished example projects: temporary. Delete a project's two lines when it is published again.
+/work/biryani-night   /work/  302
+/work/biryani-night/  /work/  302
+/work/ramadan-appeal   /work/  302
+/work/ramadan-appeal/  /work/  302
+/work/winter-collection   /work/  302
+/work/winter-collection/  /work/  302
+/work/bridal-season-bookings   /work/  302
+/work/bridal-season-bookings/  /work/  302
+/work/restaurant-website   /work/  302
+/work/restaurant-website/  /work/  302
+/work/shopify-product-page   /work/  302
+/work/shopify-product-page/  /work/  302

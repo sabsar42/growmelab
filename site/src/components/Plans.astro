@@ -26,6 +26,7 @@ const plans = (await getCollection('plans')).sort((a, b) => a.data.order - b.dat
   li.lead::before { display: none; }
   li::before { content: ''; position: absolute; left: 0; top: .5em; width: 12px; height: 7px; border-left: 2.5px solid var(--green-500); border-bottom: 2.5px solid var(--green-500); transform: rotate(-45deg); }
   .hl { background: var(--ink); color: #c9d6cb; border-color: var(--ink); }
+  .hl .tag { color: var(--green-400); }
   .hl h3 { color: #fff; } .hl li::before { border-color: var(--green-400); }
   .note { margin-top: 1.6rem; font-size: var(--fs-small); text-align: center; }
   .note a { color: var(--green-600); font-weight: 600; }

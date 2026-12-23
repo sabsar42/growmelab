@@ -117,7 +117,7 @@ export const team = [
   {
     name: 'Obayedul Islam',
     role: 'Co-founder, Design Lead',
-    text: 'Leads design across social posts, brand visuals and UI/UX.',
+    text: 'Leads our social media designs and UI/UX.',
     photo: 'obayedul',
   },
   {

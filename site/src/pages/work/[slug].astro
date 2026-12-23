@@ -1,12 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
+import { getProjects } from '../../data/projects';
 import Base from '../../layouts/Base.astro';
 import WorkVisual from '../../components/WorkVisual.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
 
 export async function getStaticPaths() {
-  const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  const all = await getProjects();
   return all.map((p) => {
     const pool = all.filter((o) => o.id !== p.id && !!o.data.image);
     const at = Math.max(0, pool.findIndex((o) => o.data.order > p.data.order));
@@ -17,14 +17,13 @@ export async function getStaticPaths() {
 const { p, others } = Astro.props;
 const d = p.data;
 ---
-<Base title={`${d.title}: ${d.sector} ${d.category === 'UI/UX' ? 'UI/UX design' : 'design'}`} description={d.summary}>
+<Base title={`${d.title}: ${d.sector} ${d.category === 'UI/UX' ? 'UI/UX design' : 'design'}`} description={d.summary} crumb={d.title}>
   <section class="darkhero top">
     <div class="wrap hc">
       <p class="crumb"><a href="/work/">← All work</a></p>
       <p class="tag">{d.category} · {d.sector}</p>
       <h1 class="display">{d.title}</h1>
       <p class="lede">{d.summary}</p>
-      {d.placeholder && <p class="ph">Placeholder example. Final creative and project details will be added here.</p>}
     </div>
   </section>
 
@@ -58,7 +57,6 @@ const d = p.data;
   .top::after { display: none; }
   .hc { display: grid; gap: 1.2rem; justify-items: center; }
   .crumb a { color: var(--green-400); text-decoration: none; font-weight: 600; }
-  .ph { font-size: .9rem; padding: .6rem 1rem; border-radius: 12px; background: rgba(255,255,255,.12); color: #fff; }
   .show { position: relative; z-index: 2; margin-top: clamp(-7rem, -10vw, -5rem); }
   .frame { border-radius: 28px; overflow: hidden; background: #fff; box-shadow: 0 40px 80px -40px rgba(0,0,0,.45); }
   .frame :global(.wv) { border-radius: 0; height: auto; }

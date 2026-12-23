@@ -6,6 +6,7 @@ import PointList from '../components/PointList.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { wontDo, industries } from '../data/site';
+const intro = 'A creative partner that shares your values. We work only with halal businesses and charities. That is a choice we made on purpose, and it shapes who we work with and how.';
 const fits = industries.filter((i) => ['Halal brands', 'Muslim charities', 'Restaurants and takeaways'].includes(i.title));
 const offer = [
   { t: 'Social media', d: 'Posts designed and captioned every week, published on Facebook and Instagram.' },
@@ -19,8 +20,8 @@ const questions = [
   { question: 'Can we check posts before they go out?', answer: 'Yes. You approve every post before it is published.' },
 ];
 ---
-<Base title="Halal Marketing Agency for Brands and Charities" description="A halal-only studio for halal brands, restaurants and Muslim charities. Social media, ads and website design from a team that shares your values.">
-  <PageHero crumb="Halal" eyebrow="Halal-Only, by Choice" line1="Halal Marketing" line2="for Brands and Charities" text="A creative partner that shares your values. We work only with halal businesses and charities. That is a choice we made on purpose, and it shapes who we work with and how." />
+<Base title="Halal Marketing Agency for Brands and Charities" description="A halal-only studio for halal brands, restaurants and Muslim charities. Social media, ads and website design from a team that shares your values." crumb="Halal Marketing" service={{ name: 'Halal Marketing for Brands and Charities', type: 'Halal marketing', description: intro }}>
+  <PageHero crumb="Halal" eyebrow="Halal-Only, by Choice" line1="Halal Marketing" line2="for Brands and Charities" text={intro} />
 
   <section class="section">
     <div class="wrap two">
@@ -90,6 +91,7 @@ const questions = [
   .g h3 { font-size: 1.5rem; color: var(--fg); }
   .dark { background: var(--ink); color: #c9d6cb; padding-block: var(--section); }
   .dark .wrap { display: grid; gap: 1.6rem; justify-items: start; }
+  .dark .eyebrow { color: var(--green-400); }
   .dark h2 { color: #fff; font-size: clamp(2.6rem, 8vw, 6.5rem); letter-spacing: -.04em; font-weight: 700; }
   .dark h2 span { color: var(--green-400); }
   .no { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; width: 100%; }

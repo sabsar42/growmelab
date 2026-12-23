@@ -1,13 +1,20 @@
 ---
 import { site } from '../data/site';
-interface Props { title: string; description: string; path?: string; noindex?: boolean }
-const { title, description, path = Astro.url.pathname, noindex = false } = Astro.props;
+interface Props {
+  title: string; description: string; path?: string; noindex?: boolean;
+  /** Page name for the breadcrumb schema (inner pages only) */
+  crumb?: string;
+  /** Service schema. Use only facts already visible on the page. */
+  service?: { name: string; type: string; description: string };
+}
+const { title, description, path = Astro.url.pathname, noindex = false, crumb, service } = Astro.props;
 const canonical = new URL(path, site.url).href;
 const fullTitle = title.includes('Growmelab') ? title : `${title} | Growmelab`;
 const og = new URL('/og.png', site.url).href;
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': `${site.url}/#organization`,
   name: site.name,
   url: site.url,
   logo: new URL('/logo.svg', site.url).href,
@@ -15,6 +22,24 @@ const ld = {
   telephone: site.whatsappDisplay,
   foundingDate: String(site.founded),
   sameAs: [site.facebook, site.instagram, site.behance, site.dribbble],
+};
+const trail = crumb
+  ? [{ name: 'Home', path: '/' }, ...(path.startsWith('/work/') && path !== '/work/' ? [{ name: 'Work', path: '/work/' }] : []), { name: crumb, path }]
+  : [];
+const breadcrumbLd = trail.length > 0 && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, item: new URL(t.path, site.url).href })),
+};
+const serviceLd = service && {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.name,
+  serviceType: service.type,
+  description: service.description,
+  url: canonical,
+  provider: { '@type': 'Organization', '@id': ld['@id'], name: site.name, url: site.url },
+  areaServed: ['United Kingdom', 'United States', 'Australia'].map((name) => ({ '@type': 'Country', name })),
 };
 ---
 <title>{fullTitle}</title>
@@ -28,4 +53,4 @@ const ld = {
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={og} />
 <meta name="twitter:card" content="summary_large_image" />
-<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+{[ld, breadcrumbLd, serviceLd].filter(Boolean).map((s) => <script is:inline type="application/ld+json" set:html={JSON.stringify(s)} />)}

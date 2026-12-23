@@ -1,5 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
@@ -8,9 +7,11 @@ import Plans from '../components/Plans.astro';
 import PointList from '../components/PointList.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { getProjects } from '../data/projects';
 
-const projects = await getCollection('projects');
-const resto = projects.filter((p) => p.data.sector === 'Restaurant');
+const intro = 'Make them hungry before they arrive. We design and post your offers, menu highlights and events every week, so your page is as busy as your kitchen.';
+// The "Example Styles" section shows only when a restaurant project is published.
+const resto = (await getProjects()).filter((p) => p.data.sector === 'Restaurant');
 const focus = [
   { t: 'Food creative', d: 'Posts that make the dish the hero, designed to sit well on a busy feed.' },
   { t: 'Offers and menu moments', d: 'Weekly specials, new dishes and deals, announced clearly.' },
@@ -28,8 +29,8 @@ const questions = [
   { question: 'Do you run ads for restaurants?', answer: 'Yes, on the Growth and Pro plans. Your ad budget is paid separately.' },
 ];
 ---
-<Base title="Social Media for Restaurants and Takeaways" description="Social media for UK restaurants, cafes and takeaways: designed food posts, offers, menu launches and Meta ads. Get a free mockup within 48 hours.">
-  <PageHero crumb="Restaurants" eyebrow="For Food Businesses" line1="Social Media Marketing" line2="for Restaurants and Takeaways" text="Make them hungry before they arrive. We design and post your offers, menu highlights and events every week, so your page is as busy as your kitchen." />
+<Base title="Social Media for Halal Restaurants & Takeaways" description="Social media for halal restaurants, cafes and takeaways in the UK: designed food posts, offers, menu launches and Meta ads. Free mockup within 48 hours." crumb="Restaurants" service={{ name: 'Social Media Marketing for Halal Restaurants and Takeaways', type: 'Social media marketing', description: intro }}>
+  <PageHero crumb="Restaurants" eyebrow="For Food Businesses" line1="Social Media Marketing" line2="for Halal Restaurants and Takeaways" text={intro} />
 
   <section class="section">
     <div class="wrap">
@@ -40,6 +41,7 @@ const questions = [
     </div>
   </section>
 
+  {resto.length > 0 && (
   <section class="section tint">
     <div class="wrap">
       <SectionHead eyebrow="Example Styles" line1="A Taste of" line2="The Creative" text="Example designs that show the styles we can create for restaurants." />
@@ -49,6 +51,7 @@ const questions = [
       </div>
     </div>
   </section>
+  )}
 
   <section class="section">
     <div class="wrap">

@@ -1,5 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import WorkVisual from '../components/WorkVisual.astro';
 import Team from '../components/Team.astro';
@@ -8,9 +7,9 @@ import Plans from '../components/Plans.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { site, services, industries, process, differentiators, wontDo, testimonials } from '../data/site';
+import { getProjects } from '../data/projects';
 
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const real = projects.filter((p) => p.data.image);
+const real = (await getProjects()).filter((p) => p.data.image);
 const featured = real.filter((p) => p.data.featured);
 const workThemes = ['c-lime', 'c-mint', 'c-fern', 'c-sage', 'c-leaf'];
 const realQuotes = testimonials.filter((t) => !t.placeholder);
@@ -32,7 +31,7 @@ const facts = ['Founded 2021', 'Halal-only, by choice', 'Trusted by Sweet Hut', 
         <a class="btn ghost" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp us</a>
       </div>
     </div>
-    <div class="strip" aria-label="Recent design work">
+    <div class="strip" aria-label="Selected website and app designs">
       <div class="trk">
         {[0, 1].map((dup) => (
           <ul aria-hidden={dup ? 'true' : undefined}>
@@ -58,7 +57,7 @@ const facts = ['Founded 2021', 'Halal-only, by choice', 'Trusted by Sweet Hut', 
   <!-- WORK: stacked pastel cards -->
   <section class="wins">
     <div class="wrap">
-      <SectionHead eyebrow="Selected Work" line1="Work That" line2="Does the Talking" text="A few recent websites and product designs from the studio." />
+      <SectionHead eyebrow="Selected Work" line1="Work That" line2="Does the Talking" text="Selected website and app designs from the studio." />
       <div class="stack">
         {featured.map((p, i) => (
           <a class={`win ${workThemes[i % workThemes.length]}`} href={`/work/${p.id}/`} style={`--i:${i}`}>
@@ -292,7 +291,7 @@ const facts = ['Founded 2021', 'Halal-only, by choice', 'Trusted by Sweet Hut', 
   /* Process */
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; border-top: 1px solid var(--ink); padding-top: 1.4rem; }
   .steps li { display: grid; gap: .7rem; align-content: start; }
-  .num { font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1; color: var(--green-500); }
+  .num { font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1; color: var(--green-600); }
   .steps h3 { font-size: 1.3rem; }
 
   /* Why */

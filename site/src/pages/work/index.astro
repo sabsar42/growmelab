@@ -1,22 +1,22 @@
 ---
-import { getCollection } from 'astro:content';
+import { getProjects } from '../../data/projects';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
 
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const cats = ['All', 'Social Media', 'Websites', 'UI/UX', 'Branding'];
+const projects = await getProjects();
+// Only categories that have a published project get a filter button.
+const cats = ['All', ...['Social Media', 'Websites', 'UI/UX', 'Branding'].filter((c) => projects.some((p) => p.data.category === c))];
 ---
-<Base title="Our work" description="Selected social media creative, websites and UI/UX design from Growmelab, a halal-only creative studio for independent businesses.">
-  <PageHero crumb="Work" eyebrow="Our Work" line1="The Work" line2="Speaks for Itself" text="Websites, product screens and social posts from the studio. Social media pieces are example designs, not client work." cta={false} />
+<Base title="Website Design Work" description="See websites and app screens designed by Growmelab, a halal-only studio for small businesses. Get a free mockup within 48 hours." crumb="Work">
+  <PageHero crumb="Work" eyebrow="Our Work" line1="The Work" line2="Speaks for Itself" text="Selected website and app designs from the studio." cta={false} />
 
   <section class="section">
     <div class="wrap">
       <div class="filters" role="group" aria-label="Filter by category">
         {cats.map((c, i) => <button type="button" data-filter={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
       </div>
-      <p class="none" hidden>Nothing here yet. More work is on the way.</p>
       <div class="g">
         {projects.map((p, i) => <ProjectCard slug={p.id} {...p.data} ratio="4 / 3" delay={(i % 3) * 0.07} />)}
       </div>
@@ -32,7 +32,6 @@ const cats = ['All', 'Social Media', 'Websites', 'UI/UX', 'Branding'];
   .filters button[aria-pressed='true'] { background: var(--green-600); color: #fff; border-color: var(--green-600); }
   .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 1.8rem; align-items: start; }
   .g :global(.card[hidden]) { display: none; }
-  .none { padding: 2rem 0; }
   @media (max-width: 960px) { .g { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) { .g { grid-template-columns: 1fr; } }
 </style>
@@ -40,18 +39,15 @@ const cats = ['All', 'Social Media', 'Websites', 'UI/UX', 'Branding'];
 <script>
   const btns = document.querySelectorAll<HTMLButtonElement>('.filters button');
   const cards = document.querySelectorAll<HTMLElement>('.g .card');
-  const none = document.querySelector<HTMLElement>('.none');
   btns.forEach((b) =>
     b.addEventListener('click', () => {
       const f = b.dataset.filter;
       btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      let shown = 0;
       cards.forEach((c) => {
         const ok = f === 'All' || c.dataset.category === f;
         c.hidden = !ok;
-        if (ok) { shown++; c.classList.add('in'); }
+        if (ok) c.classList.add('in');
       });
-      if (none) none.hidden = shown > 0;
     })
   );
 </script>

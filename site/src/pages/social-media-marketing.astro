@@ -6,11 +6,12 @@ import Plans from '../components/Plans.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { services, process } from '../data/site';
+const intro = 'Every week we plan, design and publish your posts on Facebook and Instagram. You see everything first and approve it before it goes live.';
 const svc = services[0];
 const platforms = ['Facebook', 'Instagram'];
 ---
-<Base title="Social Media Management for UK Businesses" description="Weekly designed posts, captions and publishing on Facebook and Instagram, with ads on Growth and Pro. You approve every post. See our three plans.">
-  <PageHero crumb="Social media" eyebrow="Services and Pricing" line1="Social Media Management," line2="Handled for You" text="Every week we plan, design and publish your posts on Facebook and Instagram. You see everything first and approve it before it goes live." />
+<Base title="Social Media Management for UK Businesses" description="Weekly designed posts, captions and publishing on Facebook and Instagram, with ads on Growth and Pro. You approve every post. See our three plans." crumb="Services and Pricing" service={{ name: 'Social Media Management', type: 'Social media management', description: intro }}>
+  <PageHero crumb="Social media" eyebrow="Services and Pricing" line1="Social Media Management," line2="Handled for You" text={intro} />
 
   <section class="section">
     <div class="wrap two">
@@ -58,7 +59,7 @@ const platforms = ['Facebook', 'Instagram'];
   .tint { background: var(--green-50); }
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; border-top: 2px solid var(--ink); padding-top: 2rem; }
   .steps li { display: grid; gap: .7rem; align-content: start; }
-  .num { font: 700 clamp(2.5rem, 5vw, 4rem)/1 var(--font-display); color: var(--green-400); letter-spacing: -.04em; }
+  .num { font: 700 clamp(2.5rem, 5vw, 4rem)/1 var(--font-display); color: var(--green-600); letter-spacing: -.04em; }
   .steps h3 { font-size: 1.3rem; }
   .plat { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 3rem; }
   .plat li { padding: .7rem 1.4rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); font: 600 1rem var(--font-display); color: var(--ink); }
