@@ -77,6 +77,8 @@ const more = [
     .dock a, .dock button { border-radius: 17px; }
     .dock a, .dock button { padding: .7rem .75rem; font-size: .86rem; }
   }
+  /* Narrow phones: tighter items so "More" stays inside the pill */
+  @media (max-width: 420px) { .dock a, .dock button { padding: .7rem .5rem; font-size: .82rem; } }
 </style>
 
 <script>

@@ -2,12 +2,43 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
+import PointList from '../components/PointList.astro';
+import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { wontDo, industries } from '../data/site';
 const fits = industries.filter((i) => ['Halal brands', 'Muslim charities', 'Restaurants and takeaways'].includes(i.title));
+const offer = [
+  { t: 'Social media', d: 'Posts designed and captioned every week, published on Facebook and Instagram.' },
+  { t: 'Ads', d: 'Facebook and Instagram ads managed for you on the Growth and Pro plans. Your ad budget is paid separately.' },
+  { t: 'Short videos', d: 'Included each month on Growth and Pro.' },
+  { t: 'Websites', d: 'Websites and landing pages designed and built for you, plus Shopify product page design.' },
+];
+const questions = [
+  { question: 'Do you only work with Muslim-owned businesses?', answer: 'No. Any owner is welcome, as long as the work is halal.' },
+  { question: 'Do you certify products as halal?', answer: 'No. We are a creative studio, not a certification body. If you are certified, we can show that clearly in your designs.' },
+  { question: 'Can we check posts before they go out?', answer: 'Yes. You approve every post before it is published.' },
+];
 ---
-<Base title="Halal marketing and creative for halal brands and Muslim charities" description="Growmelab is a halal-only creative studio. Social media and design for halal businesses, restaurants and Muslim charities in the UK and beyond.">
-  <PageHero crumb="Halal" eyebrow="Halal Marketing" line1="A Creative Partner" line2="That Shares Your Values" text="Growmelab works only with halal businesses and charities. That is a choice we made on purpose, and it shapes who we work with and how." />
+<Base title="Halal Marketing Agency for Brands and Charities" description="A halal-only studio for halal brands, restaurants and Muslim charities. Social media, ads and website design from a team that shares your values.">
+  <PageHero crumb="Halal" eyebrow="Halal-Only, by Choice" line1="Halal Marketing" line2="for Brands and Charities" text="A creative partner that shares your values. We work only with halal businesses and charities. That is a choice we made on purpose, and it shapes who we work with and how." />
+
+  <section class="section">
+    <div class="wrap two">
+      <SectionHead eyebrow="Our Approach" line1="What Halal Marketing" line2="Means to Us" />
+      <div class="prose reveal">
+        <p>For us, halal marketing covers two things: who we work with, and what we make.</p>
+        <p>We turn down work that isn't halal, so your brand never shares a studio with something it wouldn't stand next to.</p>
+        <p>The work itself follows the same thinking. We keep claims honest and images respectful, and nothing is published until you approve it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap">
+      <SectionHead eyebrow="What We Do" line1="How We Can" line2="Help You" />
+      <PointList items={offer} />
+    </div>
+  </section>
 
   <section class="section">
     <div class="wrap">
@@ -28,10 +59,30 @@ const fits = industries.filter((i) => ['Halal brands', 'Muslim charities', 'Rest
       <p class="lede reveal">Saying no keeps our work honest and our clients in good company.</p>
     </div>
   </section>
+  <section class="section">
+    <div class="wrap two">
+      <SectionHead eyebrow="Seasonal Campaigns" line1="Planning for" line2="Ramadan and Eid" />
+      <div class="prose reveal">
+        <p>Ramadan and Eid are busy times for halal brands and charities, and good campaigns start early.</p>
+        <p>Tell us your dates, offers or appeal, and we'll plan the posts with you so they are approved before the rush begins.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap">
+      <SectionHead center eyebrow="Questions" line1="Good to Know" line2="Before You Start" />
+      <Faq items={questions} />
+    </div>
+  </section>
   <CtaBand title="Work with a studio that shares your values." />
 </Base>
 
 <style>
+  .tint { background: var(--green-50); }
+  .two { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1rem clamp(2rem, 6vw, 6rem); align-items: start; }
+  .prose { display: grid; gap: 1rem; font-size: 1.15rem; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } .prose { font-size: 1.05rem; } }
   .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
   .g a { padding: 1.6rem; border-radius: var(--radius); background: var(--bg); text-decoration: none; display: grid; gap: .8rem; align-content: start; min-height: 0; transition: transform .4s var(--ease), background .3s; }
   .g a:hover { transform: translateY(-5px); box-shadow: 0 24px 40px -24px rgba(0,0,0,.35); }

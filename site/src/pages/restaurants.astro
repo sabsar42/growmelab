@@ -5,6 +5,8 @@ import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import PostMock from '../components/PostMock.astro';
 import Plans from '../components/Plans.astro';
+import PointList from '../components/PointList.astro';
+import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 
 const projects = await getCollection('projects');
@@ -15,9 +17,19 @@ const focus = [
   { t: 'Local engagement', d: 'Content that keeps your regulars and your neighbourhood in the loop.' },
   { t: 'Meta ads', d: 'Ad setup and management on the Growth and Pro plans. Ad budget is paid separately.' },
 ];
+const posts = [
+  { t: 'New dishes and specials', d: 'Designed so the food comes first.' },
+  { t: 'Offers and deals', d: 'With the price, days and terms you give us, easy to read.' },
+  { t: 'Events and seasons', d: 'Such as Ramadan, Eid and school holidays.' },
+  { t: 'Everyday reminders', d: 'Such as opening hours, delivery and how to book.' },
+];
+const questions = [
+  { question: 'Do you need photos from us?', answer: "Yes, we use your own food photos. Clear phone photos of your dishes are a good start, and we'll tell you what works best." },
+  { question: 'Do you run ads for restaurants?', answer: 'Yes, on the Growth and Pro plans. Your ad budget is paid separately.' },
+];
 ---
-<Base title="Social media for restaurants, cafes and takeaways" description="Social media management for UK restaurants, cafes and takeaways: food-first post design, offers, menu promotion and Meta Ads. Halal-only. Free mockup within 48 hours.">
-  <PageHero crumb="Restaurants" eyebrow="Restaurants and Takeaways" line1="Make Them Hungry" line2="Before They Arrive" text="Offers, menu highlights and event posts, designed and posted every month, so your page is as busy as your kitchen." />
+<Base title="Social Media for Restaurants and Takeaways" description="Social media for UK restaurants, cafes and takeaways: designed food posts, offers, menu launches and Meta ads. Get a free mockup within 48 hours.">
+  <PageHero crumb="Restaurants" eyebrow="For Food Businesses" line1="Social Media Marketing" line2="for Restaurants and Takeaways" text="Make them hungry before they arrive. We design and post your offers, menu highlights and events every week, so your page is as busy as your kitchen." />
 
   <section class="section">
     <div class="wrap">
@@ -30,7 +42,7 @@ const focus = [
 
   <section class="section tint">
     <div class="wrap">
-      <SectionHead eyebrow="Example Styles" line1="A Taste of" line2="The Creative" text="Placeholder examples of the post styles we design for restaurants." />
+      <SectionHead eyebrow="Example Styles" line1="A Taste of" line2="The Creative" text="Example designs that show the styles we can create for restaurants." />
       <div class="posts">
         {resto.map((p, i) => <div class="reveal" style={`--d:${i * 0.1}s`}><PostMock {...p.data} /></div>)}
         <div class="reveal" style="--d:.2s"><PostMock tone="sand" kicker="Weekend special" headline="Two for the price of one" sub="Fri to Sun" /></div>
@@ -40,8 +52,21 @@ const focus = [
 
   <section class="section">
     <div class="wrap">
+      <SectionHead eyebrow="Your Posts" line1="What We Post" line2="for Restaurants" />
+      <PointList items={posts} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
       <SectionHead eyebrow="Plans" line1="Pick a Plan," line2="Keep the Mockup" />
       <Plans />
+    </div>
+  </section>
+  <section class="section tint">
+    <div class="wrap">
+      <SectionHead center eyebrow="Questions" line1="Good to Know" line2="Before You Start" />
+      <Faq items={questions} />
     </div>
   </section>
   <CtaBand title="Let's fill your feed with flavour." />

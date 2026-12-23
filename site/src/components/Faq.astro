@@ -1,12 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
-const faqs = (await getCollection('faqs')).sort((a, b) => a.data.order - b.data.order);
+interface Props { items?: { question: string; answer: string }[] }
+// Pass `items` for page-specific questions; otherwise the shared FAQs are shown.
+const items = Astro.props.items ?? (await getCollection('faqs')).sort((a, b) => a.data.order - b.data.order).map((f) => f.data);
 ---
 <div class="faq">
-  {faqs.map((f) => (
+  {items.map((f) => (
     <details class="reveal">
-      <summary>{f.data.question}<span aria-hidden="true">+</span></summary>
-      <p>{f.data.answer}</p>
+      <summary>{f.question}<span aria-hidden="true">+</span></summary>
+      <p>{f.answer}</p>
     </details>
   ))}
 </div>
