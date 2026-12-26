@@ -4,13 +4,14 @@ import type { ImageMetadata } from 'astro';
 import PostMock from './PostMock.astro';
 interface Props {
   title: string; image?: ImageMetadata; tone?: 'green' | 'navy' | 'sand' | 'leaf';
-  kicker: string; headline: string; sub?: string; ratio?: string; sizes?: string; eager?: boolean; bare?: boolean;
+  kicker: string; headline: string; sub?: string; ratio?: string; sizes?: string; eager?: boolean; bare?: boolean; alt?: string; whole?: boolean;
 }
-const { title, image, tone, kicker, headline, sub, ratio = '4 / 3', sizes = '(max-width: 960px) 100vw, 600px', eager = false, bare = false } = Astro.props;
+const { title, image, tone, kicker, headline, sub, ratio = '4 / 3', sizes = '(max-width: 960px) 100vw, 600px', eager = false, bare = false, alt = `${title}: design preview`, whole = false } = Astro.props;
 ---
 {image
-  ? <Image src={image} alt={`${title}: design preview`} widths={[400, 700, 1024]} {sizes} loading={eager ? 'eager' : 'lazy'} class="wv" style={`aspect-ratio:${ratio}`} />
+  ? <Image src={image} {alt} widths={[400, 700, 1024]} {sizes} loading={eager ? 'eager' : 'lazy'} class:list={['wv', { whole }]} style={`aspect-ratio:${ratio}`} />
   : <PostMock {tone} {kicker} {headline} {sub} {ratio} {bare} />}
 <style>
   .wv { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; display: block; }
+  .whole { object-fit: contain; }
 </style>

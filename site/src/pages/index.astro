@@ -7,9 +7,9 @@ import Plans from '../components/Plans.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { site, services, industries, process, differentiators, wontDo, testimonials } from '../data/site';
-import { getProjects } from '../data/projects';
+import { getDesigns } from '../data/projects';
 
-const real = (await getProjects()).filter((p) => p.data.image);
+const real = await getDesigns();
 const featured = real.filter((p) => p.data.featured);
 const workThemes = ['c-lime', 'c-mint', 'c-fern', 'c-sage', 'c-leaf'];
 const realQuotes = testimonials.filter((t) => !t.placeholder);

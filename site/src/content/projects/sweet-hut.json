@@ -1,0 +1,17 @@
+{
+ "title": "Sweet Hut",
+ "category": "Social Media",
+ "sector": "Sweet shop",
+ "summary": "Social media posts designed by Growmelab for Sweet Hut, a sweet shop.",
+ "image": "../../assets/work/sweet-hut-1.jpg",
+ "posts": [
+  { "image": "../../assets/work/sweet-hut-1.jpg", "text": "Roshmalai post for a sweet shop. The Bangla headline says \"Roshmalai means sweet love\"." },
+  { "image": "../../assets/work/sweet-hut-2.jpg", "text": "Assorted sweets post. The Bangla headline says \"A burst of flavour in every item\"." },
+  { "image": "../../assets/work/sweet-hut-3.jpg", "text": "Clay-pot dessert post, with bold Bangla lettering about its rich taste." },
+  { "image": "../../assets/work/sweet-hut-4.jpg", "text": "Clay-pot dessert post. The Bangla headline says \"Hard to resist\"." }
+ ],
+ "kicker": "Sweet shop",
+ "headline": "Sweet Hut",
+ "placeholder": false,
+ "order": 0
+}

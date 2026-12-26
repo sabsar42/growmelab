@@ -11,6 +11,8 @@ const projects = defineCollection({
     summary: z.string(),
     // Path relative to the JSON file, e.g. "../../assets/work/kiddos.png". Without it, a branded mockup is shown.
     image: image().optional(),
+    // Real social posts, shown whole on the project page. `text` is both caption and image description.
+    posts: z.array(z.object({ image: image(), text: z.string() })).default([]),
     tone: z.enum(['green', 'navy', 'sand', 'leaf']).default('green'),
     kicker: z.string(),
     headline: z.string(),

@@ -4,11 +4,14 @@ import WorkVisual from './WorkVisual.astro';
 interface Props {
   slug: string; title: string; category: string; sector: string; summary: string; image?: ImageMetadata;
   tone: 'green' | 'navy' | 'sand' | 'leaf'; kicker: string; headline: string; sub?: string; ratio?: string; delay?: number;
+  posts?: { text: string }[];
 }
-const { slug, title, category, sector, summary, image, tone, kicker, headline, sub, ratio = '4 / 3', delay = 0 } = Astro.props;
+const { slug, title, category, sector, summary, image, tone, kicker, headline, sub, ratio = '4 / 3', delay = 0, posts = [] } = Astro.props;
+// Social posts are shown whole, because their text sits near the edges.
+const whole = posts.length > 0;
 ---
-<a class:list={['card', 'reveal', { real: !!image }]} href={`/work/${slug}/`} data-category={category} style={`--d:${delay}s`}>
-  <div class="media"><WorkVisual {title} {image} {tone} {kicker} {headline} {sub} {ratio} sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 420px" /></div>
+<a class:list={['card', 'reveal', { real: !!image, social: whole }]} href={`/work/${slug}/`} data-category={category} style={`--d:${delay}s`}>
+  <div class="media"><WorkVisual {title} {image} {tone} {kicker} {headline} {sub} {ratio} {whole} alt={posts[0]?.text} sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 420px" /></div>
   <div class="meta">
     <p class="cat"><span>{category}</span> · {sector}</p>
     <h3>{title} <span class="go" aria-hidden="true">↗</span></h3>
@@ -19,6 +22,7 @@ const { slug, title, category, sector, summary, image, tone, kicker, headline, s
   .card { display: grid; gap: 1.1rem; text-decoration: none; color: inherit; align-content: start; }
   .media { background: var(--green-50); border-radius: var(--radius); padding: clamp(1rem, 2.5vw, 1.8rem); display: grid; place-items: center; overflow: hidden; }
   .real .media { padding: 0; background: none; }
+  .social .media { padding: .8rem; background: var(--green-50); }
   .media :global(.post) { width: min(100%, 340px); transition: transform .6s var(--ease); }
   .media :global(.wv) { border-radius: var(--radius); transition: transform .7s var(--ease); }
   .card:hover .media :global(.post) { transform: translateY(-6px) rotate(-1.5deg); }

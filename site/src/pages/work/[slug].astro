@@ -1,14 +1,16 @@
 ---
-import { getProjects } from '../../data/projects';
+import { getDesigns, getProjects } from '../../data/projects';
 import Base from '../../layouts/Base.astro';
 import WorkVisual from '../../components/WorkVisual.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import PostCard from '../../components/PostCard.astro';
 
 export async function getStaticPaths() {
   const all = await getProjects();
+  const designs = await getDesigns();
   return all.map((p) => {
-    const pool = all.filter((o) => o.id !== p.id && !!o.data.image);
+    const pool = designs.filter((o) => o.id !== p.id);
     const at = Math.max(0, pool.findIndex((o) => o.data.order > p.data.order));
     const others = [...pool.slice(at), ...pool.slice(0, at)].slice(0, 2);
     return { params: { slug: p.id }, props: { p, others } };
@@ -16,8 +18,9 @@ export async function getStaticPaths() {
 }
 const { p, others } = Astro.props;
 const d = p.data;
+const kind = { 'UI/UX': 'UI/UX design', 'Social Media': 'social media posts', Websites: 'design', Branding: 'design' }[d.category];
 ---
-<Base title={`${d.title}: ${d.sector} ${d.category === 'UI/UX' ? 'UI/UX design' : 'design'}`} description={d.summary} crumb={d.title}>
+<Base title={`${d.title}: ${d.sector} ${kind}`} description={d.summary} crumb={d.title}>
   <section class="darkhero top">
     <div class="wrap hc">
       <p class="crumb"><a href="/work/">← All work</a></p>
@@ -29,9 +32,15 @@ const d = p.data;
 
   <section class="show">
     <div class="wrap">
+      {d.posts.length > 0 ? (
+      <div class="posts">
+        {d.posts.map((post, i) => <PostCard {...post} sizes="(max-width: 700px) 92vw, 600px" eager={i < 2} />)}
+      </div>
+      ) : (
       <div class:list={['frame', { mock: !d.image }]}>
         <WorkVisual title={d.title} image={d.image} tone={d.tone} kicker={d.kicker} headline={d.headline} sub={d.sub} ratio={d.image ? `${d.image.width} / ${d.image.height}` : '4 / 5'} sizes="(max-width: 1250px) 100vw, 1250px" eager />
       </div>
+      )}
       <dl class="facts">
         <div><dt>Scope</dt><dd>{d.category}</dd></div>
         <div><dt>Sector</dt><dd>{d.sector}</dd></div>
@@ -62,6 +71,8 @@ const d = p.data;
   .frame :global(.wv) { border-radius: 0; height: auto; }
   .frame.mock { display: grid; place-items: center; padding: clamp(2rem, 6vw, 5rem); background: var(--pastel-lime); }
   .frame.mock :global(.post) { width: min(100%, 420px); }
+  .posts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+  @media (max-width: 700px) { .posts { grid-template-columns: 1fr; } }
   .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0 0; }
   .facts div { padding: 1.3rem 1.5rem; border-radius: 18px; background: #fff; border: 1px solid var(--line); }
   dt { color: #55605a; } dd { margin: 0; font: 600 1.3rem var(--font-display); color: var(--ink); }

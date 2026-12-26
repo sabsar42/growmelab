@@ -2,16 +2,17 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
-import PostMock from '../components/PostMock.astro';
+import PostCard from '../components/PostCard.astro';
 import Plans from '../components/Plans.astro';
 import PointList from '../components/PointList.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { getProjects } from '../data/projects';
+import { getEntry } from 'astro:content';
 
 const intro = 'Make them hungry before they arrive. We design and post your offers, menu highlights and events every week, so your page is as busy as your kitchen.';
-// The "Example Styles" section shows only when a restaurant project is published.
-const resto = (await getProjects()).filter((p) => p.data.sector === 'Restaurant');
+// Real Sweet Hut posts 1, 2 and 4
+const sweetHut = await getEntry('projects', 'sweet-hut');
+const examples = [1, 2, 4].map((n) => sweetHut!.data.posts[n - 1]);
 const focus = [
   { t: 'Food creative', d: 'Posts that make the dish the hero, designed to sit well on a busy feed.' },
   { t: 'Offers and menu moments', d: 'Weekly specials, new dishes and deals, announced clearly.' },
@@ -41,17 +42,14 @@ const questions = [
     </div>
   </section>
 
-  {resto.length > 0 && (
   <section class="section tint">
     <div class="wrap">
       <SectionHead eyebrow="Example Styles" line1="A Taste of" line2="The Creative" text="Example designs that show the styles we can create for restaurants." />
       <div class="posts">
-        {resto.map((p, i) => <div class="reveal" style={`--d:${i * 0.1}s`}><PostMock {...p.data} /></div>)}
-        <div class="reveal" style="--d:.2s"><PostMock tone="sand" kicker="Weekend special" headline="Two for the price of one" sub="Fri to Sun" /></div>
+        {examples.map((p, i) => <div class="reveal" style={`--d:${i * 0.1}s`}><PostCard {...p} sizes="(max-width: 560px) 92vw, 400px" /></div>)}
       </div>
     </div>
   </section>
-  )}
 
   <section class="section">
     <div class="wrap">

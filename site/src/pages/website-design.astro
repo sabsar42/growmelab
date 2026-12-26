@@ -7,7 +7,7 @@ import PointList from '../components/PointList.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { site } from '../data/site';
-import { getProjects } from '../data/projects';
+import { getDesigns } from '../data/projects';
 const intro = 'Digital that looks the part. We design and build websites and landing pages, and design product pages and app screens, so the next step is always clear.';
 const designs = [
   { t: 'Business websites', d: 'A clear home for your services, contact details and work.' },
@@ -26,7 +26,7 @@ const questions = [
   { question: 'Can you redesign my current website?', answer: "Yes. Send us the link and tell us what isn't working." },
   { question: 'How much does a website cost?', answer: "It depends on the number of pages and what they need to do. Tell us what you have in mind and we'll send you a quote." },
 ];
-const work = (await getProjects()).filter((p) => p.data.image).slice(0, 6);
+const work = (await getDesigns()).slice(0, 6);
 ---
 <Base title="Website Design for Small Businesses" description="Website design and build, landing pages, Shopify product pages and app screens for small businesses. Clear layouts that show visitors what to do next." crumb="Website and UI/UX Design" service={{ name: 'Website Design for Small Businesses', type: 'Website design', description: intro }}>
   <PageHero crumb="Design" eyebrow="Websites and UI/UX" line1="Website Design" line2="for Small Businesses" text={intro} />
